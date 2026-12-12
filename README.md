@@ -1,4 +1,4 @@
-# kasir_kafe
+# kasir_apotekmedika
 
 A new Flutter project.
 
