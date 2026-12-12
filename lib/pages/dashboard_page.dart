@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../helpers/database_helper.dart';
-import '../helpers/thermal_receipt_helper.dart';
+import '../helpers/produk_image_helper.dart';
 import '../models/produk.dart';
 import 'form_produk_page.dart';
 
@@ -234,17 +234,28 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 
   Widget _buildSmartProductImage(Produk item) {
-    if (item.gambarUrl.trim().isNotEmpty) {
+    final fallbackPlaceholder = _buildCategoryGradientPlaceholder(item);
+    final resolvedPath = ProdukImageHelper.resolvePath(
+      gambarUrl: item.gambarUrl,
+      kodeProduk: item.kodeProduk,
+      namaProduk: item.nama,
+    );
+    if (resolvedPath.isNotEmpty) {
       return SizedBox(
         height: 100,
         width: double.infinity,
-        child: ThermalReceiptHelper.buildProductImage(
-          item.gambarUrl,
-          height: 100,
-          width: double.infinity,
+        child: ProdukImageHelper.buildImage(
+          gambarUrl: item.gambarUrl,
+          kodeProduk: item.kodeProduk,
+          namaProduk: item.nama,
+          fallbackWidget: fallbackPlaceholder,
         ),
       );
     }
+    return fallbackPlaceholder;
+  }
+
+  Widget _buildCategoryGradientPlaceholder(Produk item) {
 
     List<Color> gradasi;
     IconData ikon;

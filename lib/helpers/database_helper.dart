@@ -19,7 +19,7 @@ class DatabaseHelper {
 
   DatabaseHelper._init();
 
-  static const int _dbVersion = 11;
+  static const int _dbVersion = 12;
 
   Future<Database> get database async {
     if (_database != null) return _database!;
@@ -28,10 +28,11 @@ class DatabaseHelper {
   }
 
   Future<Database> _initDB(String filePath) async {
+    late final Database db;
     if (kIsWeb) {
       // Gunakan NoWebWorker agar 100% stabil di Chrome/Edge tanpa masalah CORS/Worker
       databaseFactory = databaseFactoryFfiWebNoWebWorker;
-      return await databaseFactory.openDatabase(
+      db = await databaseFactory.openDatabase(
         filePath,
         options: OpenDatabaseOptions(
           version: _dbVersion,
@@ -42,12 +43,41 @@ class DatabaseHelper {
     } else {
       final dbPath = await getDatabasesPath();
       final path = join(dbPath, filePath);
-      return await openDatabase(
+      db = await openDatabase(
         path,
         version: _dbVersion,
         onCreate: _createDB,
         onUpgrade: _onUpgradeDB,
       );
+    }
+
+    // Pastikan gambar_path aset lokal (OBT-023, OBT-025) tidak tertimpa URL lama
+    await _syncGambarAsetProdukAwal(db);
+    return db;
+  }
+
+  /// Menyinkronkan path aset lokal produk bawaan agar database lama tidak menyimpan URL lama.
+  Future<void> _syncGambarAsetProdukAwal(Database db) async {
+    for (final produk in produkAwalSQLite) {
+      if (!produk.gambarUrl.startsWith('assets/')) continue;
+      final rows = await db.query(
+        'produk',
+        columns: ['id', 'gambar_path'],
+        where: 'kode_produk = ?',
+        whereArgs: [produk.kodeProduk],
+        limit: 1,
+      );
+      if (rows.isEmpty) continue;
+      final currentPath = (rows.first['gambar_path'] as String? ?? '').trim();
+      final isCustomPhoto = currentPath.startsWith('data:image');
+      if (!isCustomPhoto && currentPath != produk.gambarUrl) {
+        await db.update(
+          'produk',
+          {'gambar_path': produk.gambarUrl},
+          where: 'kode_produk = ?',
+          whereArgs: [produk.kodeProduk],
+        );
+      }
     }
   }
 
@@ -213,6 +243,10 @@ class DatabaseHelper {
       } catch (_) {
         // Kolom sudah ada, lewati
       }
+    }
+
+    if (oldVersion < 12) {
+      await _syncGambarAsetProdukAwal(db);
     }
   }
 

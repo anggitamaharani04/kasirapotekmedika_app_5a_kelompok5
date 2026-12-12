@@ -5,9 +5,9 @@ import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
-import '../models/produk.dart';
 import '../helpers/database_helper.dart';
-import '../helpers/thermal_receipt_helper.dart';
+import '../helpers/produk_image_helper.dart';
+import '../models/produk.dart';
 
 // Formulir dwifungsi: Tambah Obat Baru ATAU Edit Obat
 class FormProdukPage extends StatefulWidget {
@@ -313,10 +313,14 @@ class _FormProdukPageState extends State<FormProdukPage> {
                     const SizedBox(height: 10),
                     ClipRRect(
                       borderRadius: BorderRadius.circular(10),
-                      child: ThermalReceiptHelper.buildProductImage(
-                        _gambarUrl,
+                      child: SizedBox(
                         height: 145,
                         width: double.infinity,
+                        child: ProdukImageHelper.buildImage(
+                          gambarUrl: _gambarUrl,
+                          kodeProduk: _kodeController.text,
+                          namaProduk: _namaController.text,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 10),

@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/database_helper.dart';
+import '../helpers/produk_image_helper.dart';
 import '../helpers/thermal_receipt_helper.dart';
 import '../models/cart_item.dart';
 import '../models/karyawan.dart';
@@ -455,7 +456,7 @@ class _TransaksiPosPageState extends State<TransaksiPosPage> {
     }
   }
 
-  // Widget gambar obat dengan dukungan URL, aset lokal, dan fallback ilustrasi cantik
+  // Widget gambar obat dengan dukungan URL, aset lokal (via ProdukImageHelper), file lokal, dan fallback ilustrasi
   Widget _buildFotoObat(Produk p, Color warnaGol) {
     final url = p.gambarUrl.trim();
     final fallbackWidget = Container(
@@ -495,29 +496,30 @@ class _TransaksiPosPageState extends State<TransaksiPosPage> {
       ),
     );
 
-    if (url.isEmpty) return fallbackWidget;
+    final resolvedPath = ProdukImageHelper.resolvePath(
+      gambarUrl: url,
+      kodeProduk: p.kodeProduk,
+      namaProduk: p.nama,
+    );
 
-    if (url.startsWith('http://') || url.startsWith('https://')) {
-      return Image.network(
-        url,
-        fit: BoxFit.cover,
+    if (resolvedPath.isNotEmpty &&
+        (resolvedPath.startsWith('http://') ||
+            resolvedPath.startsWith('https://') ||
+            resolvedPath.startsWith('assets/') ||
+            resolvedPath.startsWith('data:image'))) {
+      return SizedBox(
         width: double.infinity,
         height: double.infinity,
-        errorBuilder: (_, _, _) => fallbackWidget,
+        child: ProdukImageHelper.buildImage(
+          gambarUrl: url,
+          kodeProduk: p.kodeProduk,
+          namaProduk: p.nama,
+          fallbackWidget: fallbackWidget,
+        ),
       );
     }
 
-    if (url.startsWith('assets/')) {
-      return Image.asset(
-        url,
-        fit: BoxFit.cover,
-        width: double.infinity,
-        height: double.infinity,
-        errorBuilder: (_, _, _) => fallbackWidget,
-      );
-    }
-
-    if (!kIsWeb) {
+    if (!kIsWeb && url.isNotEmpty) {
       final file = File(url);
       if (file.existsSync()) {
         return Image.file(

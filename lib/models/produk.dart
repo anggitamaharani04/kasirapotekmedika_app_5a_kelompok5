@@ -107,7 +107,7 @@ final List<Produk> produkAwalSQLite = [
     stokMinimum: 20,
     nomorBatch: 'SM2601',
     tanggalKedaluwarsa: '2028-08-31',
-    gambarUrl: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=500&q=80',
+    gambarUrl: 'assets/images/sanmol_paracetamol.png',
   ),
   const Produk(
     kodeProduk: 'OBT-002',
@@ -121,7 +121,7 @@ final List<Produk> produkAwalSQLite = [
     stokMinimum: 15,
     nomorBatch: 'PN2602',
     tanggalKedaluwarsa: '2028-05-30',
-    gambarUrl: 'https://images.unsplash.com/photo-1628771065518-0d82f1938462?auto=format&fit=crop&w=500&q=80',
+    gambarUrl: 'assets/images/panadol_extra.png',
   ),
   const Produk(
     kodeProduk: 'OBT-003',
@@ -135,7 +135,7 @@ final List<Produk> produkAwalSQLite = [
     stokMinimum: 15,
     nomorBatch: 'PM2603',
     tanggalKedaluwarsa: '2028-10-31',
-    gambarUrl: 'https://images.unsplash.com/photo-1550572017-edd951aa8f72?auto=format&fit=crop&w=500&q=80',
+    gambarUrl: 'assets/images/promag_tablet.png',
   ),
   const Produk(
     kodeProduk: 'OBT-004',
@@ -149,7 +149,7 @@ final List<Produk> produkAwalSQLite = [
     stokMinimum: 10,
     nomorBatch: 'MY2604',
     tanggalKedaluwarsa: '2027-11-30',
-    gambarUrl: 'https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?auto=format&fit=crop&w=500&q=80',
+    gambarUrl: 'assets/images/mylanta_cair.png',
   ),
   const Produk(
     kodeProduk: 'OBT-005',
@@ -164,7 +164,7 @@ final List<Produk> produkAwalSQLite = [
     nomorBatch: 'TA2605',
     tanggalKedaluwarsa: '2028-03-31',
     diskonPersen: 5,
-    gambarUrl: 'https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?auto=format&fit=crop&w=500&q=80',
+    gambarUrl: 'assets/images/tolak_angin.png',
   ),
   const Produk(
     kodeProduk: 'OBT-006',
@@ -178,7 +178,7 @@ final List<Produk> produkAwalSQLite = [
     stokMinimum: 8,
     nomorBatch: 'BT2606',
     tanggalKedaluwarsa: '2028-12-31',
-    gambarUrl: 'https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=500&q=80',
+    gambarUrl: 'assets/images/betadine_solution.png',
   ),
 
   // ================= 2. BEBAS TERBATAS =================
@@ -194,7 +194,7 @@ final List<Produk> produkAwalSQLite = [
     stokMinimum: 10,
     nomorBatch: 'OB2607',
     tanggalKedaluwarsa: '2028-01-31',
-    gambarUrl: 'https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=500&q=80',
+    gambarUrl: 'assets/images/obh_combi.png',
   ),
   const Produk(
     kodeProduk: 'OBT-008',
@@ -208,7 +208,7 @@ final List<Produk> produkAwalSQLite = [
     stokMinimum: 8,
     nomorBatch: 'SL2608',
     tanggalKedaluwarsa: '2027-09-30',
-    gambarUrl: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=500&q=80',
+    gambarUrl: 'assets/images/siladex_mucolytic.png',
   ),
   const Produk(
     kodeProduk: 'OBT-009',
@@ -222,7 +222,7 @@ final List<Produk> produkAwalSQLite = [
     stokMinimum: 20,
     nomorBatch: 'DC2609',
     tanggalKedaluwarsa: '2028-04-30',
-    gambarUrl: 'https://images.unsplash.com/photo-1471864190281-a93a3070b6de?auto=format&fit=crop&w=500&q=80',
+    gambarUrl: 'assets/images/decolgen.png',
   ),
   const Produk(
     kodeProduk: 'OBT-010',
@@ -236,7 +236,7 @@ final List<Produk> produkAwalSQLite = [
     stokMinimum: 10,
     nomorBatch: 'IN2610',
     tanggalKedaluwarsa: '2027-02-15',
-    gambarUrl: 'https://images.unsplash.com/photo-1585435557343-3b092031a831?auto=format&fit=crop&w=500&q=80',
+    gambarUrl: 'assets/images/insto_regular.png',
   ),
   const Produk(
     kodeProduk: 'OBT-011',
@@ -250,7 +250,7 @@ final List<Produk> produkAwalSQLite = [
     stokMinimum: 15,
     nomorBatch: 'CT2611',
     tanggalKedaluwarsa: '2028-07-31',
-    gambarUrl: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=500&q=80',
+    gambarUrl: 'assets/images/ctm_4mg.png',
   ),
 
   // ================= 3. OBAT KERAS (WAJIB RESEP) =================
@@ -267,7 +267,7 @@ final List<Produk> produkAwalSQLite = [
     nomorBatch: 'AM2612',
     tanggalKedaluwarsa: '2028-06-30',
     perluResep: true,
-    gambarUrl: 'https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=500&q=80',
+    gambarUrl: 'assets/images/amoxicillin.png',
   ),
   const Produk(
     kodeProduk: 'OBT-013',
@@ -282,7 +282,7 @@ final List<Produk> produkAwalSQLite = [
     nomorBatch: 'CF2613',
     tanggalKedaluwarsa: '2028-02-28',
     perluResep: true,
-    gambarUrl: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=500&q=80',
+    gambarUrl: 'assets/images/cefadroxil.png',
   ),
   const Produk(
     kodeProduk: 'OBT-014',
@@ -297,7 +297,7 @@ final List<Produk> produkAwalSQLite = [
     nomorBatch: 'MF2614',
     tanggalKedaluwarsa: '2028-09-30',
     perluResep: true,
-    gambarUrl: 'https://images.unsplash.com/photo-1628771065518-0d82f1938462?auto=format&fit=crop&w=500&q=80',
+    gambarUrl: 'assets/images/asam_mefenamat.png',
   ),
   const Produk(
     kodeProduk: 'OBT-015',
@@ -312,7 +312,7 @@ final List<Produk> produkAwalSQLite = [
     nomorBatch: 'AL2615',
     tanggalKedaluwarsa: '2028-11-30',
     perluResep: true,
-    gambarUrl: 'https://images.unsplash.com/photo-1550572017-edd951aa8f72?auto=format&fit=crop&w=500&q=80',
+    gambarUrl: 'assets/images/amlodipine_5g.png',
   ),
   const Produk(
     kodeProduk: 'OBT-016',
@@ -327,7 +327,7 @@ final List<Produk> produkAwalSQLite = [
     nomorBatch: 'OM2516',
     tanggalKedaluwarsa: '2026-10-31',
     perluResep: true,
-    gambarUrl: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=500&q=80',
+    gambarUrl: 'assets/images/omeprazole.png',
   ),
 
   // ================= 4. SUPLEMEN & VITAMIN =================
@@ -343,7 +343,7 @@ final List<Produk> produkAwalSQLite = [
     stokMinimum: 20,
     nomorBatch: 'EV2617',
     tanggalKedaluwarsa: '2028-07-31',
-    gambarUrl: 'https://images.unsplash.com/photo-1577401239170-897942555fb3?auto=format&fit=crop&w=500&q=80',
+    gambarUrl: 'assets/images/enervonc_multivitamin.png',
   ),
   const Produk(
     kodeProduk: 'OBT-018',
@@ -358,7 +358,7 @@ final List<Produk> produkAwalSQLite = [
     nomorBatch: 'IB2618',
     tanggalKedaluwarsa: '2028-04-30',
     diskonPersen: 10,
-    gambarUrl: 'https://images.unsplash.com/photo-1550572017-4fcdbb59cc32?auto=format&fit=crop&w=500&q=80',
+    gambarUrl: 'assets/images/imboost_force.png',
   ),
   const Produk(
     kodeProduk: 'OBT-019',
@@ -373,7 +373,7 @@ final List<Produk> produkAwalSQLite = [
     nomorBatch: 'BM2619',
     tanggalKedaluwarsa: '2028-10-31',
     diskonPersen: 15,
-    gambarUrl: 'https://images.unsplash.com/photo-1584017911766-d451b3d0e843?auto=format&fit=crop&w=500&q=80',
+    gambarUrl: 'assets/images/blackmores_biod3.png',
   ),
   const Produk(
     kodeProduk: 'OBT-020',
@@ -387,7 +387,7 @@ final List<Produk> produkAwalSQLite = [
     stokMinimum: 10,
     nomorBatch: 'SG2620',
     tanggalKedaluwarsa: '2028-06-30',
-    gambarUrl: 'https://images.unsplash.com/photo-1628771065518-0d82f1938462?auto=format&fit=crop&w=500&q=80',
+    gambarUrl: 'assets/images/sangobion.png',
   ),
   const Produk(
     kodeProduk: 'OBT-021',
@@ -401,7 +401,7 @@ final List<Produk> produkAwalSQLite = [
     stokMinimum: 10,
     nomorBatch: 'NB2621',
     tanggalKedaluwarsa: '2027-01-25',
-    gambarUrl: 'https://images.unsplash.com/photo-1577401239170-897942555fb3?auto=format&fit=crop&w=500&q=80',
+    gambarUrl: 'assets/images/neurobion_forte.png',
   ),
 
   // ================= 5. ALKES (ALAT KESEHATAN) =================
@@ -417,7 +417,7 @@ final List<Produk> produkAwalSQLite = [
     stokMinimum: 5,
     nomorBatch: 'OR2622',
     tanggalKedaluwarsa: '2030-12-31',
-    gambarUrl: 'https://images.unsplash.com/photo-1584017911766-d451b3d0e843?auto=format&fit=crop&w=500&q=80',
+    gambarUrl: 'assets/images/omron_termometer.png',
   ),
   const Produk(
     kodeProduk: 'OBT-023',
@@ -432,7 +432,7 @@ final List<Produk> produkAwalSQLite = [
     nomorBatch: 'OR2623',
     tanggalKedaluwarsa: '2030-12-31',
     diskonPersen: 5,
-    gambarUrl: 'https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?auto=format&fit=crop&w=500&q=80',
+    gambarUrl: 'assets/images/omron_tensi.png',
   ),
   const Produk(
     kodeProduk: 'OBT-024',
@@ -446,7 +446,7 @@ final List<Produk> produkAwalSQLite = [
     stokMinimum: 10,
     nomorBatch: 'OM2624',
     tanggalKedaluwarsa: '2029-08-31',
-    gambarUrl: 'https://images.unsplash.com/photo-1584634731339-252c581abfc5?auto=format&fit=crop&w=500&q=80',
+    gambarUrl: 'assets/images/omron_masker.png',
   ),
   const Produk(
     kodeProduk: 'OBT-025',
@@ -460,7 +460,7 @@ final List<Produk> produkAwalSQLite = [
     stokMinimum: 15,
     nomorBatch: 'HP2625',
     tanggalKedaluwarsa: '2029-05-31',
-    gambarUrl: 'https://images.unsplash.com/photo-1603398938378-e54eab446dde?auto=format&fit=crop&w=500&q=80',
+    gambarUrl: 'assets/images/hansaplast_kain_elastis.png',
   ),
 ];
 
