@@ -4,8 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'kelola_karyawan_page.dart';
 import 'kelola_pelanggan_page.dart';
 
-// Halaman Profil Apotek & Pengaturan Struk
-// Tema: Sunset Neon Palette (Responsif HP & Laptop)
+// Halaman Profil Apotek & Pengaturan Struk (Responsif HP & Laptop)
 class ProfilTokoPage extends StatefulWidget {
   const ProfilTokoPage({super.key});
 
@@ -14,12 +13,14 @@ class ProfilTokoPage extends StatefulWidget {
 }
 
 class _ProfilTokoPageState extends State<ProfilTokoPage> {
-  static const _vicePink = Color(0xFFFF2A85);
-  static const _viceOrange = Color(0xFFFF7B54);
-  static const _vicePurple = Color(0xFF4C1D95);
-  static const _viceNight = Color(0xFF1E1B4B);
-  static const _viceCyan = Color(0xFF06B6D4);
-  static const _warnaLatar = Color(0xFFFDF8FF);
+  static const _bgLight = Color(0xFFF8FAFC);
+  static const _surfaceWhite = Color(0xFFFFFFFF);
+  static const _emeraldDark = Color(0xFF064E3B);
+  static const _tealAccent = Color(0xFF0D9488);
+  static const _mintSoft = Color(0xFFCCFBF1);
+  static const _borderSoft = Color(0xFFE2E8F0);
+  static const _textPrimary = Color(0xFF0F172A);
+  static const _textMuted = Color(0xFF64748B);
 
   final _namaTokoController = TextEditingController();
   final _alamatController = TextEditingController();
@@ -96,7 +97,7 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
             ),
           ],
         ),
-        backgroundColor: _viceNight,
+        backgroundColor: _emeraldDark,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
@@ -108,22 +109,26 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
       labelText: label,
       hintText: hint,
       labelStyle: const TextStyle(
-        color: Color(0xFF7E699A),
+        color: _textMuted,
         fontSize: 13,
         fontWeight: FontWeight.w600,
       ),
-      hintStyle: const TextStyle(fontSize: 12, color: Color(0xFFA78BFA)),
-      prefixIcon: Icon(icon, color: _vicePurple, size: 20),
+      floatingLabelStyle: const TextStyle(
+        color: _emeraldDark,
+        fontWeight: FontWeight.w700,
+      ),
+      hintStyle: const TextStyle(fontSize: 12, color: _textMuted),
+      prefixIcon: Icon(icon, color: _tealAccent, size: 20),
       filled: true,
-      fillColor: const Color(0xFFFAF5FF),
+      fillColor: _bgLight,
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(13),
-        borderSide: const BorderSide(color: Color(0xFFE9D5FF)),
+        borderSide: const BorderSide(color: _borderSoft),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(13),
-        borderSide: const BorderSide(color: _vicePink, width: 1.6),
+        borderSide: const BorderSide(color: _tealAccent, width: 1.6),
       ),
     );
   }
@@ -131,33 +136,23 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _warnaLatar,
+      backgroundColor: _bgLight,
       appBar: AppBar(
         elevation: 0,
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        backgroundColor: _surfaceWhite,
+        surfaceTintColor: _surfaceWhite,
         title: Row(
           children: [
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [_vicePink, _viceOrange],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
+                color: _mintSoft,
                 borderRadius: BorderRadius.circular(11),
-                boxShadow: [
-                  BoxShadow(
-                    color: _vicePink.withValues(alpha: 0.32),
-                    blurRadius: 8,
-                    offset: const Offset(0, 3),
-                  ),
-                ],
+                border: Border.all(color: _tealAccent.withValues(alpha: 0.35)),
               ),
               child: const Icon(
                 Icons.local_pharmacy_rounded,
-                color: Colors.white,
+                color: _emeraldDark,
                 size: 20,
               ),
             ),
@@ -168,9 +163,9 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
                 Text(
                   'Profil & Pengaturan',
                   style: TextStyle(
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w800,
                     fontSize: 17,
-                    color: _viceNight,
+                    color: _textPrimary,
                     letterSpacing: -0.3,
                   ),
                 ),
@@ -179,7 +174,7 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF8B5CF6),
+                    color: _tealAccent,
                   ),
                 ),
               ],
@@ -200,14 +195,14 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
-                      colors: [_viceNight, _vicePurple, _vicePink],
+                      colors: [_emeraldDark, _tealAccent],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                     ),
                     borderRadius: BorderRadius.circular(20),
                     boxShadow: [
                       BoxShadow(
-                        color: _vicePink.withValues(alpha: 0.28),
+                        color: _emeraldDark.withValues(alpha: 0.18),
                         blurRadius: 14,
                         offset: const Offset(0, 6),
                       ),
@@ -226,7 +221,7 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
                         ),
                         child: const Icon(
                           Icons.badge_rounded,
-                          color: Color(0xFFFDE047),
+                          color: _mintSoft,
                           size: 26,
                         ),
                       ),
@@ -238,7 +233,7 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
                             Text(
                               'KASIR AKTIF SHIFT INI',
                               style: TextStyle(
-                                color: Colors.white.withValues(alpha: 0.78),
+                                color: Colors.white.withValues(alpha: 0.82),
                                 fontSize: 10.5,
                                 fontWeight: FontWeight.w700,
                                 letterSpacing: 0.5,
@@ -261,7 +256,7 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
                       ElevatedButton.icon(
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.white,
-                          foregroundColor: _vicePink,
+                          foregroundColor: _emeraldDark,
                           elevation: 0,
                           padding: const EdgeInsets.symmetric(
                             horizontal: 12,
@@ -297,73 +292,75 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
                 // 2. Menu Data Pasien & Lokasi GPS
                 Container(
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: _surfaceWhite,
                     borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: const Color(0xFFF3E8FF)),
+                    border: Border.all(color: _borderSoft),
                     boxShadow: [
                       BoxShadow(
-                        color: _vicePurple.withValues(alpha: 0.05),
+                        color: _emeraldDark.withValues(alpha: 0.04),
                         blurRadius: 10,
                         offset: const Offset(0, 3),
                       ),
                     ],
                   ),
-                  child: ListTile(
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 6,
-                    ),
-                    leading: Container(
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [_viceCyan, _vicePurple],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
+                  child: Material(
+                    type: MaterialType.transparency,
+                    borderRadius: BorderRadius.circular(18),
+                    clipBehavior: Clip.antiAlias,
+                    child: ListTile(
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 6,
+                      ),
+                      leading: Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: _mintSoft,
+                          borderRadius: BorderRadius.circular(13),
+                          border: Border.all(
+                            color: _tealAccent.withValues(alpha: 0.35),
+                          ),
                         ),
-                        borderRadius: BorderRadius.circular(13),
-                      ),
-                      child: const Icon(
-                        Icons.people_alt_rounded,
-                        color: Colors.white,
-                        size: 22,
-                      ),
-                    ),
-                    title: const Text(
-                      'Data Pasien & Lokasi GPS',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w800,
-                        fontSize: 14,
-                        color: _viceNight,
-                      ),
-                    ),
-                    subtitle: const Text(
-                      'Kelola daftar pasien dan navigasi rute antar obat',
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        color: Color(0xFF7E699A),
-                      ),
-                    ),
-                    trailing: Container(
-                      padding: const EdgeInsets.all(6),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFF3E8FF),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: const Icon(
-                        Icons.chevron_right_rounded,
-                        color: _vicePurple,
-                        size: 20,
-                      ),
-                    ),
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const KelolaPelangganPage(),
+                        child: const Icon(
+                          Icons.people_alt_rounded,
+                          color: _emeraldDark,
+                          size: 22,
                         ),
-                      );
-                    },
+                      ),
+                      title: const Text(
+                        'Data Pasien & Lokasi GPS',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          fontSize: 14,
+                          color: _textPrimary,
+                        ),
+                      ),
+                      subtitle: const Text(
+                        'Kelola daftar pasien dan navigasi rute antar obat',
+                        style: TextStyle(fontSize: 11.5, color: _textMuted),
+                      ),
+                      trailing: Container(
+                        padding: const EdgeInsets.all(6),
+                        decoration: BoxDecoration(
+                          color: _bgLight,
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(color: _borderSoft),
+                        ),
+                        child: const Icon(
+                          Icons.chevron_right_rounded,
+                          color: _emeraldDark,
+                          size: 20,
+                        ),
+                      ),
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const KelolaPelangganPage(),
+                          ),
+                        );
+                      },
+                    ),
                   ),
                 ),
                 const SizedBox(height: 22),
@@ -371,14 +368,18 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
                 // 3. Judul Bagian Identitas Apotek & Struk
                 const Row(
                   children: [
-                    Icon(Icons.storefront_rounded, color: _vicePink, size: 20),
+                    Icon(
+                      Icons.storefront_rounded,
+                      color: _tealAccent,
+                      size: 20,
+                    ),
                     SizedBox(width: 8),
                     Text(
                       'Identitas Apotek & Header Struk',
                       style: TextStyle(
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w800,
                         fontSize: 15,
-                        color: _viceNight,
+                        color: _textPrimary,
                       ),
                     ),
                   ],
@@ -389,12 +390,12 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: _surfaceWhite,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: const Color(0xFFF3E8FF)),
+                    border: Border.all(color: _borderSoft),
                     boxShadow: [
                       BoxShadow(
-                        color: _vicePurple.withValues(alpha: 0.05),
+                        color: _emeraldDark.withValues(alpha: 0.04),
                         blurRadius: 12,
                         offset: const Offset(0, 4),
                       ),
@@ -407,7 +408,7 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
                         style: const TextStyle(
                           fontWeight: FontWeight.w700,
                           fontSize: 13.5,
-                          color: _viceNight,
+                          color: _textPrimary,
                         ),
                         decoration: _dekorasi(
                           'Nama Apotek',
@@ -420,7 +421,7 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
                         maxLines: 2,
                         style: const TextStyle(
                           fontSize: 13.5,
-                          color: _viceNight,
+                          color: _textPrimary,
                         ),
                         decoration: _dekorasi(
                           'Alamat Apotek',
@@ -433,7 +434,7 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
                         keyboardType: TextInputType.phone,
                         style: const TextStyle(
                           fontSize: 13.5,
-                          color: _viceNight,
+                          color: _textPrimary,
                         ),
                         decoration: _dekorasi(
                           'Nomor Telepon / WhatsApp',
@@ -445,7 +446,7 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
                         controller: _apotekerController,
                         style: const TextStyle(
                           fontSize: 13.5,
-                          color: _viceNight,
+                          color: _textPrimary,
                         ),
                         decoration: _dekorasi(
                           'Apoteker Penanggung Jawab',
@@ -458,7 +459,7 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
                         controller: _sipaController,
                         style: const TextStyle(
                           fontSize: 13.5,
-                          color: _viceNight,
+                          color: _textPrimary,
                         ),
                         decoration: _dekorasi(
                           'Nomor SIPA',
@@ -470,7 +471,10 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
                       TextFormField(
                         controller: _footerController,
                         maxLines: 2,
-                        style: const TextStyle(fontSize: 13, color: _viceNight),
+                        style: const TextStyle(
+                          fontSize: 13,
+                          color: _textPrimary,
+                        ),
                         decoration: _dekorasi(
                           'Catatan Kaki Struk',
                           Icons.receipt_long_rounded,
@@ -482,27 +486,13 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
                 ),
                 const SizedBox(height: 20),
 
-                // Tombol Simpan Gradien Sunset
-                Container(
+                // Tombol Simpan Emerald
+                SizedBox(
                   height: 52,
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [_vicePink, _viceOrange],
-                    ),
-                    borderRadius: BorderRadius.circular(15),
-                    boxShadow: [
-                      BoxShadow(
-                        color: _vicePink.withValues(alpha: 0.35),
-                        blurRadius: 12,
-                        offset: const Offset(0, 5),
-                      ),
-                    ],
-                  ),
                   child: ElevatedButton.icon(
                     onPressed: _sedangMenyimpan ? null : _simpanProfilToko,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.transparent,
-                      shadowColor: Colors.transparent,
+                      backgroundColor: _emeraldDark,
                       foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(15),
@@ -523,7 +513,7 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
                           ? 'Menyimpan...'
                           : 'Simpan Profil Apotek',
                       style: const TextStyle(
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w800,
                         fontSize: 15,
                       ),
                     ),

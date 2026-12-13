@@ -9,7 +9,6 @@ import '../models/produk.dart';
 import 'form_produk_page.dart';
 
 // Halaman Beranda: katalog obat, peringatan kedaluwarsa & stok menipis
-// Tema: Vice City Sunset (GTA VI Inspired Palette)
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
 
@@ -18,13 +17,14 @@ class DashboardPage extends StatefulWidget {
 }
 
 class _DashboardPageState extends State<DashboardPage> {
-  // Palet Warna GTA VI (Vice City Sunset)
-  static const _vicePink = Color(0xFFFF2A85);
-  static const _viceOrange = Color(0xFFFF7B54);
-  static const _vicePurple = Color(0xFF4C1D95);
-  static const _viceNight = Color(0xFF1E1B4B);
-  static const _viceCyan = Color(0xFF06B6D4);
-  static const _warnaLatar = Color(0xFFFDF8FF); // Soft pastel lavender-white
+  static const _bgLight = Color(0xFFF8FAFC);
+  static const _surfaceWhite = Color(0xFFFFFFFF);
+  static const _emeraldDark = Color(0xFF064E3B);
+  static const _tealAccent = Color(0xFF0D9488);
+  static const _mintSoft = Color(0xFFCCFBF1);
+  static const _borderSoft = Color(0xFFE2E8F0);
+  static const _textPrimary = Color(0xFF0F172A);
+  static const _textMuted = Color(0xFF64748B);
 
   final _currency = NumberFormat.currency(
     locale: 'id_ID',
@@ -117,26 +117,31 @@ class _DashboardPageState extends State<DashboardPage> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
+        backgroundColor: _surfaceWhite,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: const Row(
           children: [
-            Icon(Icons.warning_amber_rounded, color: _vicePink, size: 28),
+            Icon(
+              Icons.warning_amber_rounded,
+              color: Color(0xFFBE123C),
+              size: 28,
+            ),
             SizedBox(width: 10),
             Text('Hapus Obat?', style: TextStyle(fontWeight: FontWeight.bold)),
           ],
         ),
         content: Text(
           'Yakin ingin menghapus "${item.nama}" dari database? Data yang dihapus tidak dapat dipulihkan.',
-          style: const TextStyle(height: 1.4),
+          style: const TextStyle(height: 1.4, color: _textMuted),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Batal', style: TextStyle(color: Colors.grey)),
+            child: const Text('Batal', style: TextStyle(color: _textMuted)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: _vicePink,
+              backgroundColor: const Color(0xFFBE123C),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),
               ),
@@ -148,7 +153,7 @@ class _DashboardPageState extends State<DashboardPage> {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text('"${item.nama}" berhasil dihapus.'),
-                  backgroundColor: _viceNight,
+                  backgroundColor: _emeraldDark,
                   behavior: SnackBarBehavior.floating,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
@@ -203,21 +208,17 @@ class _DashboardPageState extends State<DashboardPage> {
     if (p.stokMenipis) {
       return _badge(
         'Sisa ${p.stok}',
-        const Color(0xFFFFEDD5),
-        const Color(0xFFC2410C),
+        const Color(0xFFFEF3C7),
+        const Color(0xFFB45309),
         icon: Icons.warning_amber_rounded,
       );
     }
-    return _badge(
-      'Stok ${p.stok}',
-      const Color(0xFFCFFAFE),
-      const Color(0xFF0E7490),
-    );
+    return _badge('Stok ${p.stok}', _mintSoft, _emeraldDark);
   }
 
   Widget _badgeExp(Produk p) {
     if (p.isKedaluwarsa) {
-      return _badge('KEDALUWARSA', _vicePink, Colors.white);
+      return _badge('KEDALUWARSA', const Color(0xFFBE123C), Colors.white);
     }
     if (p.hampirKedaluwarsa) {
       return _badge(
@@ -228,8 +229,8 @@ class _DashboardPageState extends State<DashboardPage> {
     }
     return _badge(
       'Exp ${_formatExp(p.tanggalKedaluwarsa)}',
-      const Color(0xFFF3E8FF),
-      _vicePurple,
+      const Color(0xFFF1F5F9),
+      _textMuted,
     );
   }
 
@@ -256,7 +257,6 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 
   Widget _buildCategoryGradientPlaceholder(Produk item) {
-
     List<Color> gradasi;
     IconData ikon;
     Color warnaLingkaranGolongan;
@@ -264,30 +264,30 @@ class _DashboardPageState extends State<DashboardPage> {
 
     switch (item.kategori) {
       case 'Obat Bebas':
-        gradasi = [const Color(0xFF06B6D4), const Color(0xFF0E7490)];
+        gradasi = [_tealAccent, _emeraldDark];
         ikon = Icons.medication_rounded;
-        warnaLingkaranGolongan = const Color(0xFF22C55E);
+        warnaLingkaranGolongan = const Color(0xFF16A34A);
         break;
       case 'Bebas Terbatas':
-        gradasi = [const Color(0xFF3B82F6), const Color(0xFF1D4ED8)];
+        gradasi = [const Color(0xFF0F766E), const Color(0xFF134E4A)];
         ikon = Icons.liquor_rounded;
-        warnaLingkaranGolongan = const Color(0xFF3B82F6);
+        warnaLingkaranGolongan = const Color(0xFF0284C7);
         break;
       case 'Obat Keras':
-        gradasi = [_vicePink, const Color(0xFF9D174D)];
+        gradasi = [const Color(0xFF9F1239), const Color(0xFF4C0519)];
         ikon = Icons.vaccines_rounded;
-        warnaLingkaranGolongan = const Color(0xFFEF4444);
+        warnaLingkaranGolongan = const Color(0xFFDC2626);
         hurufGolongan = 'K';
         break;
       case 'Suplemen':
-        gradasi = [_viceOrange, const Color(0xFFD97706)];
+        gradasi = [const Color(0xFF115E59), _emeraldDark];
         ikon = Icons.bolt_rounded;
-        warnaLingkaranGolongan = const Color(0xFFF59E0B);
+        warnaLingkaranGolongan = const Color(0xFFD97706);
         break;
       default:
-        gradasi = [_vicePurple, _viceNight];
+        gradasi = [_emeraldDark, const Color(0xFF022C22)];
         ikon = Icons.medical_services_rounded;
-        warnaLingkaranGolongan = _viceCyan;
+        warnaLingkaranGolongan = _tealAccent;
     }
 
     return Container(
@@ -307,14 +307,14 @@ class _DashboardPageState extends State<DashboardPage> {
             bottom: -15,
             child: CircleAvatar(
               radius: 36,
-              backgroundColor: Colors.white.withValues(alpha: 0.12),
+              backgroundColor: _mintSoft.withValues(alpha: 0.14),
             ),
           ),
           Center(
             child: Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.18),
+                color: Colors.white.withValues(alpha: 0.16),
                 shape: BoxShape.circle,
               ),
               child: Icon(ikon, size: 32, color: Colors.white),
@@ -355,15 +355,15 @@ class _DashboardPageState extends State<DashboardPage> {
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: _surfaceWhite,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
-          color: item.isKedaluwarsa ? _vicePink : const Color(0xFFF3E8FF),
+          color: item.isKedaluwarsa ? const Color(0xFFBE123C) : _borderSoft,
           width: item.isKedaluwarsa ? 1.5 : 1.2,
         ),
         boxShadow: [
           BoxShadow(
-            color: _vicePurple.withValues(alpha: 0.06),
+            color: _emeraldDark.withValues(alpha: 0.04),
             blurRadius: 14,
             offset: const Offset(0, 5),
           ),
@@ -380,7 +380,11 @@ class _DashboardPageState extends State<DashboardPage> {
                 Positioned(
                   top: 8,
                   right: 8,
-                  child: _badge('Rx RESEP', _vicePink, Colors.white),
+                  child: _badge(
+                    'Rx RESEP',
+                    const Color(0xFFBE123C),
+                    Colors.white,
+                  ),
                 ),
               if (item.diskonPersen > 0)
                 Positioned(
@@ -388,7 +392,7 @@ class _DashboardPageState extends State<DashboardPage> {
                   left: 8,
                   child: _badge(
                     '-${item.diskonPersen}%',
-                    _viceOrange,
+                    _tealAccent,
                     Colors.white,
                   ),
                 ),
@@ -408,7 +412,7 @@ class _DashboardPageState extends State<DashboardPage> {
                   style: const TextStyle(
                     fontWeight: FontWeight.w800,
                     fontSize: 13.5,
-                    color: _viceNight,
+                    color: _textPrimary,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -416,10 +420,7 @@ class _DashboardPageState extends State<DashboardPage> {
                   item.namaGenerik.isEmpty ? item.kategori : item.namaGenerik,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 11,
-                    color: Color(0xFF7E699A),
-                  ),
+                  style: const TextStyle(fontSize: 11, color: _textMuted),
                 ),
                 const SizedBox(height: 8),
                 Wrap(
@@ -433,28 +434,20 @@ class _DashboardPageState extends State<DashboardPage> {
                   textBaseline: TextBaseline.alphabetic,
                   children: [
                     Flexible(
-                      child: ShaderMask(
-                        shaderCallback: (bounds) => const LinearGradient(
-                          colors: [_vicePink, _vicePurple],
-                        ).createShader(bounds),
-                        child: Text(
-                          _currency.format(hargaFinal),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w900,
-                            fontSize: 14,
-                          ),
+                      child: Text(
+                        _currency.format(hargaFinal),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: _emeraldDark,
+                          fontWeight: FontWeight.w900,
+                          fontSize: 14,
                         ),
                       ),
                     ),
                     Text(
                       ' /${item.satuan}',
-                      style: const TextStyle(
-                        fontSize: 10.5,
-                        color: Color(0xFF94A3B8),
-                      ),
+                      style: const TextStyle(fontSize: 10.5, color: _textMuted),
                     ),
                   ],
                 ),
@@ -467,8 +460,8 @@ class _DashboardPageState extends State<DashboardPage> {
           // Bar aksi bawah (Edit & Hapus)
           Container(
             decoration: const BoxDecoration(
-              color: Color(0xFFFAF5FF),
-              border: Border(top: BorderSide(color: Color(0xFFF3E8FF))),
+              color: _bgLight,
+              border: Border(top: BorderSide(color: _borderSoft)),
             ),
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
             child: Row(
@@ -488,12 +481,7 @@ class _DashboardPageState extends State<DashboardPage> {
                     child: Container(
                       padding: const EdgeInsets.symmetric(vertical: 6),
                       decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [
-                            _vicePurple.withValues(alpha: 0.1),
-                            _vicePink.withValues(alpha: 0.1),
-                          ],
-                        ),
+                        color: _mintSoft.withValues(alpha: 0.75),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: const Row(
@@ -502,7 +490,7 @@ class _DashboardPageState extends State<DashboardPage> {
                           Icon(
                             Icons.edit_rounded,
                             size: 14,
-                            color: _vicePurple,
+                            color: _emeraldDark,
                           ),
                           SizedBox(width: 4),
                           Text(
@@ -510,7 +498,7 @@ class _DashboardPageState extends State<DashboardPage> {
                             style: TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.w700,
-                              color: _vicePurple,
+                              color: _emeraldDark,
                             ),
                           ),
                         ],
@@ -525,13 +513,13 @@ class _DashboardPageState extends State<DashboardPage> {
                   child: Container(
                     padding: const EdgeInsets.all(6),
                     decoration: BoxDecoration(
-                      color: _vicePink.withValues(alpha: 0.12),
+                      color: const Color(0xFFFFE4E6),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: const Icon(
                       Icons.delete_outline_rounded,
                       size: 16,
-                      color: _vicePink,
+                      color: Color(0xFFBE123C),
                     ),
                   ),
                 ),
@@ -563,15 +551,15 @@ class _DashboardPageState extends State<DashboardPage> {
           duration: const Duration(milliseconds: 200),
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
-            color: isAktif ? warna.withValues(alpha: 0.12) : Colors.white,
+            color: isAktif ? _mintSoft.withValues(alpha: 0.55) : _surfaceWhite,
             borderRadius: BorderRadius.circular(15),
             border: Border.all(
-              color: isAktif ? warna : const Color(0xFFF3E8FF),
+              color: isAktif ? warna : _borderSoft,
               width: isAktif ? 1.6 : 1.2,
             ),
             boxShadow: [
               BoxShadow(
-                color: _vicePurple.withValues(alpha: 0.05),
+                color: _emeraldDark.withValues(alpha: 0.04),
                 blurRadius: 10,
                 offset: const Offset(0, 3),
               ),
@@ -582,7 +570,7 @@ class _DashboardPageState extends State<DashboardPage> {
               Container(
                 padding: const EdgeInsets.all(7),
                 decoration: BoxDecoration(
-                  color: warna.withValues(alpha: 0.14),
+                  color: warna.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Icon(icon, size: 18, color: warna),
@@ -605,7 +593,7 @@ class _DashboardPageState extends State<DashboardPage> {
                       style: const TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF5B4B75),
+                        color: _textMuted,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -630,33 +618,23 @@ class _DashboardPageState extends State<DashboardPage> {
         : 2;
 
     return Scaffold(
-      backgroundColor: _warnaLatar,
+      backgroundColor: _bgLight,
       appBar: AppBar(
         elevation: 0,
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        backgroundColor: _surfaceWhite,
+        surfaceTintColor: _surfaceWhite,
         title: Row(
           children: [
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [_vicePink, _viceOrange],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
+                color: _mintSoft,
                 borderRadius: BorderRadius.circular(11),
-                boxShadow: [
-                  BoxShadow(
-                    color: _vicePink.withValues(alpha: 0.35),
-                    blurRadius: 8,
-                    offset: const Offset(0, 3),
-                  ),
-                ],
+                border: Border.all(color: _tealAccent.withValues(alpha: 0.35)),
               ),
               child: const Icon(
                 Icons.local_pharmacy_rounded,
-                color: Colors.white,
+                color: _emeraldDark,
                 size: 20,
               ),
             ),
@@ -667,9 +645,9 @@ class _DashboardPageState extends State<DashboardPage> {
                 const Text(
                   'Kasir Apotek',
                   style: TextStyle(
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w800,
                     fontSize: 17,
-                    color: _viceNight,
+                    color: _textPrimary,
                     letterSpacing: -0.3,
                   ),
                 ),
@@ -678,7 +656,7 @@ class _DashboardPageState extends State<DashboardPage> {
                   style: const TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF8B5CF6),
+                    color: _tealAccent,
                   ),
                 ),
               ],
@@ -689,11 +667,12 @@ class _DashboardPageState extends State<DashboardPage> {
           Container(
             margin: const EdgeInsets.only(right: 12),
             decoration: BoxDecoration(
-              color: const Color(0xFFF3E8FF),
+              color: _bgLight,
               borderRadius: BorderRadius.circular(11),
+              border: Border.all(color: _borderSoft),
             ),
             child: IconButton(
-              icon: const Icon(Icons.refresh_rounded, color: _vicePurple),
+              icon: const Icon(Icons.refresh_rounded, color: _emeraldDark),
               tooltip: 'Segarkan Data',
               onPressed: () {
                 setState(() => _filterPeringatan = null);
@@ -705,7 +684,7 @@ class _DashboardPageState extends State<DashboardPage> {
       ),
       body: Column(
         children: [
-          // 1. Banner omzet hari ini ala Vice City Sunset (GTA VI)
+          // 1. Banner omzet hari ini (Emerald Gelap & Teal)
           FutureBuilder<JsonMap>(
             future: _omzetFuture,
             builder: (context, snapshot) {
@@ -718,20 +697,14 @@ class _DashboardPageState extends State<DashboardPage> {
                 clipBehavior: Clip.antiAlias,
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [
-                      _viceNight, // Deep midnight purple
-                      _vicePurple, // Twilight violet
-                      _vicePink, // Neon Vice City magenta
-                      _viceOrange, // Leonida sunset coral
-                    ],
-                    stops: [0.0, 0.35, 0.72, 1.0],
+                    colors: [_emeraldDark, _tealAccent],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
-                  borderRadius: BorderRadius.circular(22),
+                  borderRadius: BorderRadius.circular(20),
                   boxShadow: [
                     BoxShadow(
-                      color: _vicePink.withValues(alpha: 0.32),
+                      color: _emeraldDark.withValues(alpha: 0.16),
                       blurRadius: 16,
                       offset: const Offset(0, 7),
                     ),
@@ -739,32 +712,20 @@ class _DashboardPageState extends State<DashboardPage> {
                 ),
                 child: Stack(
                   children: [
-                    // Ornamen matahari sunset GTA VI
                     Positioned(
-                      right: -18,
-                      top: -22,
-                      child: Container(
-                        width: 110,
-                        height: 110,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          gradient: LinearGradient(
-                            colors: [
-                              const Color(0xFFFDE047).withValues(alpha: 0.32),
-                              _vicePink.withValues(alpha: 0.05),
-                            ],
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                          ),
-                        ),
+                      right: -20,
+                      top: -24,
+                      child: CircleAvatar(
+                        radius: 54,
+                        backgroundColor: _mintSoft.withValues(alpha: 0.14),
                       ),
                     ),
                     Positioned(
-                      right: 45,
-                      bottom: -35,
+                      right: 52,
+                      bottom: -36,
                       child: CircleAvatar(
-                        radius: 42,
-                        backgroundColor: _viceCyan.withValues(alpha: 0.14),
+                        radius: 40,
+                        backgroundColor: Colors.white.withValues(alpha: 0.08),
                       ),
                     ),
                     Padding(
@@ -778,8 +739,8 @@ class _DashboardPageState extends State<DashboardPage> {
                               Row(
                                 children: [
                                   const Icon(
-                                    Icons.auto_awesome_rounded,
-                                    color: Color(0xFFFDE047),
+                                    Icons.payments_rounded,
+                                    color: _mintSoft,
                                     size: 16,
                                   ),
                                   const SizedBox(width: 6),
@@ -787,7 +748,7 @@ class _DashboardPageState extends State<DashboardPage> {
                                     'Total Penjualan Hari Ini',
                                     style: TextStyle(
                                       color: Colors.white.withValues(
-                                        alpha: 0.85,
+                                        alpha: 0.88,
                                       ),
                                       fontSize: 12.5,
                                       fontWeight: FontWeight.w600,
@@ -813,17 +774,17 @@ class _DashboardPageState extends State<DashboardPage> {
                               vertical: 8,
                             ),
                             decoration: BoxDecoration(
-                              color: _viceNight.withValues(alpha: 0.35),
+                              color: Colors.white.withValues(alpha: 0.14),
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(
-                                color: Colors.white.withValues(alpha: 0.3),
+                                color: Colors.white.withValues(alpha: 0.25),
                               ),
                             ),
                             child: Row(
                               children: [
                                 const Icon(
                                   Icons.receipt_long_rounded,
-                                  color: Color(0xFF67E8F9),
+                                  color: _mintSoft,
                                   size: 16,
                                 ),
                                 const SizedBox(width: 6),
@@ -867,7 +828,7 @@ class _DashboardPageState extends State<DashboardPage> {
                       label: 'Kedaluwarsa',
                       jumlah: exp,
                       icon: Icons.dangerous_rounded,
-                      warna: _vicePink,
+                      warna: const Color(0xFFBE123C),
                     ),
                     const SizedBox(width: 8),
                     _kartuPeringatan(
@@ -875,7 +836,7 @@ class _DashboardPageState extends State<DashboardPage> {
                       label: 'Exp < 90 hr',
                       jumlah: hampir,
                       icon: Icons.event_busy_rounded,
-                      warna: _viceOrange,
+                      warna: const Color(0xFFB45309),
                     ),
                     const SizedBox(width: 8),
                     _kartuPeringatan(
@@ -883,7 +844,7 @@ class _DashboardPageState extends State<DashboardPage> {
                       label: 'Stok menipis',
                       jumlah: menipis,
                       icon: Icons.inventory_2_rounded,
-                      warna: _viceCyan,
+                      warna: _tealAccent,
                     ),
                   ],
                 ),
@@ -892,17 +853,17 @@ class _DashboardPageState extends State<DashboardPage> {
           ),
           const SizedBox(height: 12),
 
-          // 3. Kotak pencarian modern
+          // 3. Kotak pencarian
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Container(
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: _surfaceWhite,
                 borderRadius: BorderRadius.circular(15),
-                border: Border.all(color: const Color(0xFFF3E8FF)),
+                border: Border.all(color: _borderSoft),
                 boxShadow: [
                   BoxShadow(
-                    color: _vicePurple.withValues(alpha: 0.05),
+                    color: _emeraldDark.withValues(alpha: 0.04),
                     blurRadius: 10,
                     offset: const Offset(0, 3),
                   ),
@@ -917,20 +878,17 @@ class _DashboardPageState extends State<DashboardPage> {
                 },
                 decoration: InputDecoration(
                   hintText: 'Cari nama obat, generik, atau kode...',
-                  hintStyle: const TextStyle(
-                    fontSize: 13.5,
-                    color: Color(0xFFA78BFA),
-                  ),
+                  hintStyle: const TextStyle(fontSize: 13.5, color: _textMuted),
                   prefixIcon: const Icon(
                     Icons.search_rounded,
-                    color: _vicePink,
+                    color: _tealAccent,
                   ),
                   suffixIcon: _keywordPencarian.isNotEmpty
                       ? IconButton(
                           icon: const Icon(
                             Icons.close_rounded,
                             size: 18,
-                            color: _vicePurple,
+                            color: _emeraldDark,
                           ),
                           onPressed: () {
                             _searchController.clear();
@@ -975,34 +933,16 @@ class _DashboardPageState extends State<DashboardPage> {
                       padding: const EdgeInsets.symmetric(horizontal: 15),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        gradient: isSelected
-                            ? const LinearGradient(
-                                colors: [_vicePurple, _vicePink],
-                              )
-                            : null,
-                        color: isSelected ? null : Colors.white,
+                        color: isSelected ? _emeraldDark : _surfaceWhite,
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
-                          color: isSelected
-                              ? Colors.transparent
-                              : const Color(0xFFE9D5FF),
+                          color: isSelected ? _emeraldDark : _borderSoft,
                         ),
-                        boxShadow: isSelected
-                            ? [
-                                BoxShadow(
-                                  color: _vicePink.withValues(alpha: 0.25),
-                                  blurRadius: 8,
-                                  offset: const Offset(0, 3),
-                                ),
-                              ]
-                            : null,
                       ),
                       child: Text(
                         _kategoriList[index],
                         style: TextStyle(
-                          color: isSelected
-                              ? Colors.white
-                              : const Color(0xFF5B4B75),
+                          color: isSelected ? Colors.white : _textMuted,
                           fontWeight: isSelected
                               ? FontWeight.w700
                               : FontWeight.w600,
@@ -1026,7 +966,7 @@ class _DashboardPageState extends State<DashboardPage> {
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return const Center(
-                    child: CircularProgressIndicator(color: _vicePink),
+                    child: CircularProgressIndicator(color: _tealAccent),
                   );
                 }
                 if (snapshot.hasError) {
@@ -1039,7 +979,7 @@ class _DashboardPageState extends State<DashboardPage> {
                           const Icon(
                             Icons.storage_rounded,
                             size: 48,
-                            color: _vicePink,
+                            color: Color(0xFFBE123C),
                           ),
                           const SizedBox(height: 12),
                           const Text(
@@ -1047,7 +987,7 @@ class _DashboardPageState extends State<DashboardPage> {
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 15,
-                              color: _viceNight,
+                              color: _textPrimary,
                             ),
                           ),
                           const SizedBox(height: 6),
@@ -1056,7 +996,7 @@ class _DashboardPageState extends State<DashboardPage> {
                             textAlign: TextAlign.center,
                             style: const TextStyle(
                               fontSize: 12,
-                              color: Color(0xFF64748B),
+                              color: _textMuted,
                             ),
                           ),
                         ],
@@ -1086,13 +1026,13 @@ class _DashboardPageState extends State<DashboardPage> {
                         Container(
                           padding: const EdgeInsets.all(18),
                           decoration: const BoxDecoration(
-                            color: Color(0xFFF3E8FF),
+                            color: _mintSoft,
                             shape: BoxShape.circle,
                           ),
                           child: const Icon(
                             Icons.medication_liquid_rounded,
                             size: 46,
-                            color: _vicePink,
+                            color: _emeraldDark,
                           ),
                         ),
                         const SizedBox(height: 12),
@@ -1103,7 +1043,7 @@ class _DashboardPageState extends State<DashboardPage> {
                               ? 'Tidak ada obat pada status peringatan ini.'
                               : 'Belum ada obat pada golongan ini.',
                           style: const TextStyle(
-                            color: Color(0xFF6B21A8),
+                            color: _emeraldDark,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -1129,34 +1069,21 @@ class _DashboardPageState extends State<DashboardPage> {
           ),
         ],
       ),
-      floatingActionButton: Container(
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(colors: [_vicePink, _viceOrange]),
-          borderRadius: BorderRadius.circular(30),
-          boxShadow: [
-            BoxShadow(
-              color: _vicePink.withValues(alpha: 0.4),
-              blurRadius: 12,
-              offset: const Offset(0, 5),
-            ),
-          ],
-        ),
-        child: FloatingActionButton.extended(
-          onPressed: () async {
-            final refresh = await Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => const FormProdukPage()),
-            );
-            if (refresh == true) _muatData();
-          },
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          foregroundColor: Colors.white,
-          icon: const Icon(Icons.add_rounded),
-          label: const Text(
-            'Tambah Obat',
-            style: TextStyle(fontWeight: FontWeight.w800),
-          ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () async {
+          final refresh = await Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const FormProdukPage()),
+          );
+          if (refresh == true) _muatData();
+        },
+        backgroundColor: _emeraldDark,
+        elevation: 3,
+        foregroundColor: Colors.white,
+        icon: const Icon(Icons.add_rounded),
+        label: const Text(
+          'Tambah Obat',
+          style: TextStyle(fontWeight: FontWeight.w800),
         ),
       ),
     );

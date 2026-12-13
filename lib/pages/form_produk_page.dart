@@ -21,7 +21,15 @@ class FormProdukPage extends StatefulWidget {
 }
 
 class _FormProdukPageState extends State<FormProdukPage> {
-  static const _warnaUtama = Color(0xFF0F766E);
+  static const _bgLight = Color(0xFFF8FAFC);
+  static const _surfaceWhite = Color(0xFFFFFFFF);
+  static const _emeraldDark = Color(0xFF064E3B);
+  static const _tealAccent = Color(0xFF0D9488);
+  static const _mintSoft = Color(0xFFCCFBF1);
+  static const _borderSoft = Color(0xFFE2E8F0);
+  static const _textPrimary = Color(0xFF0F172A);
+  static const _textMuted = Color(0xFF64748B);
+  static const _dangerColor = Color(0xFFBE123C);
 
   final _formKey = GlobalKey<FormState>();
 
@@ -128,7 +136,7 @@ class _FormProdukPageState extends State<FormProdukPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Foto obat berhasil diambil dan dikompresi!'),
-          backgroundColor: _warnaUtama,
+          backgroundColor: _emeraldDark,
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -137,7 +145,7 @@ class _FormProdukPageState extends State<FormProdukPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Gagal mengambil foto: $e'),
-          backgroundColor: Colors.red,
+          backgroundColor: _dangerColor,
         ),
       );
     }
@@ -154,6 +162,20 @@ class _FormProdukPageState extends State<FormProdukPage> {
       firstDate: DateTime(2020),
       lastDate: DateTime(2045),
       helpText: 'Pilih Tanggal Kedaluwarsa',
+      builder: (context, child) {
+        return Theme(
+          data: Theme.of(context).copyWith(
+            colorScheme: Theme.of(context).colorScheme.copyWith(
+              primary: _emeraldDark,
+              onPrimary: Colors.white,
+              secondary: _tealAccent,
+              surface: _surfaceWhite,
+              onSurface: _textPrimary,
+            ),
+          ),
+          child: child!,
+        );
+      },
     );
     if (picked != null) {
       setState(() {
@@ -202,7 +224,7 @@ class _FormProdukPageState extends State<FormProdukPage> {
                 ? 'Data obat "${produkData.nama}" berhasil diperbarui!'
                 : 'Obat "${produkData.nama}" berhasil disimpan!',
           ),
-          backgroundColor: _warnaUtama,
+          backgroundColor: _emeraldDark,
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -214,33 +236,67 @@ class _FormProdukPageState extends State<FormProdukPage> {
           ? 'Kode obat sudah dipakai, gunakan kode lain.'
           : 'Gagal menyimpan: $e';
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(pesan), backgroundColor: Colors.red),
+        SnackBar(content: Text(pesan), backgroundColor: _dangerColor),
       );
     } finally {
       if (mounted) setState(() => _sedangMenyimpan = false);
     }
   }
 
-  InputDecoration _dekorasi(String label, IconData icon, {String? hint}) {
+  InputDecoration _dekorasi(
+    String label,
+    IconData icon, {
+    String? hint,
+    Color? fillColor,
+  }) {
     return InputDecoration(
       labelText: label,
+      labelStyle: const TextStyle(color: _textMuted, fontSize: 13),
+      floatingLabelStyle: const TextStyle(
+        color: _emeraldDark,
+        fontWeight: FontWeight.w700,
+      ),
       hintText: hint,
-      prefixIcon: Icon(icon),
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+      hintStyle: const TextStyle(color: _textMuted, fontSize: 13),
+      prefixIcon: Icon(icon, color: _tealAccent),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: _borderSoft),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: _borderSoft),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: _tealAccent, width: 1.6),
+      ),
       filled: true,
-      fillColor: Colors.white,
+      fillColor: fillColor ?? _surfaceWhite,
     );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: _bgLight,
       appBar: AppBar(
-        title: Text(_isEditMode ? 'Edit Data Obat' : 'Tambah Obat Baru'),
-        backgroundColor: _warnaUtama,
-        foregroundColor: Colors.white,
+        title: Text(
+          _isEditMode ? 'Edit Data Obat' : 'Tambah Obat Baru',
+          style: const TextStyle(
+            fontWeight: FontWeight.w800,
+            fontSize: 17,
+            color: _textPrimary,
+          ),
+        ),
+        backgroundColor: _surfaceWhite,
+        foregroundColor: _emeraldDark,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
+        bottom: const PreferredSize(
+          preferredSize: Size.fromHeight(1),
+          child: Divider(height: 1, color: _borderSoft),
+        ),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
@@ -253,15 +309,17 @@ class _FormProdukPageState extends State<FormProdukPage> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF0FDFA),
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: const Color(0xFF99F6E4)),
+                  color: _mintSoft.withValues(alpha: 0.55),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: _tealAccent.withValues(alpha: 0.35),
+                  ),
                 ),
                 child: Row(
                   children: [
                     Icon(
                       _isEditMode ? Icons.edit_note : Icons.playlist_add_check,
-                      color: _warnaUtama,
+                      color: _emeraldDark,
                     ),
                     const SizedBox(width: 10),
                     Expanded(
@@ -271,8 +329,8 @@ class _FormProdukPageState extends State<FormProdukPage> {
                             : 'Pastikan harga jual lebih besar dari harga modal dan tanggal kedaluwarsa benar.',
                         style: const TextStyle(
                           fontSize: 13,
-                          color: _warnaUtama,
-                          fontWeight: FontWeight.w500,
+                          color: _emeraldDark,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
@@ -285,9 +343,9 @@ class _FormProdukPageState extends State<FormProdukPage> {
               Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  color: _surfaceWhite,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: _borderSoft),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -297,25 +355,29 @@ class _FormProdukPageState extends State<FormProdukPage> {
                         Icon(
                           Icons.camera_alt_outlined,
                           size: 18,
-                          color: _warnaUtama,
+                          color: _emeraldDark,
                         ),
                         SizedBox(width: 8),
                         Text(
                           'Foto Kemasan Obat (Kamera / Galeri)',
                           style: TextStyle(
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w800,
                             fontSize: 13,
-                            color: _warnaUtama,
+                            color: _textPrimary,
                           ),
                         ),
                       ],
                     ),
                     const SizedBox(height: 10),
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(10),
-                      child: SizedBox(
+                      borderRadius: BorderRadius.circular(12),
+                      child: Container(
                         height: 145,
                         width: double.infinity,
+                        decoration: BoxDecoration(
+                          color: _bgLight,
+                          border: Border.all(color: _borderSoft),
+                        ),
                         child: ProdukImageHelper.buildImage(
                           gambarUrl: _gambarUrl,
                           kodeProduk: _kodeController.text,
@@ -331,11 +393,18 @@ class _FormProdukPageState extends State<FormProdukPage> {
                             icon: const Icon(Icons.photo_camera, size: 18),
                             label: const Text(
                               'Kamera',
-                              style: TextStyle(fontSize: 12),
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                             style: OutlinedButton.styleFrom(
-                              foregroundColor: _warnaUtama,
-                              side: const BorderSide(color: _warnaUtama),
+                              foregroundColor: _emeraldDark,
+                              side: const BorderSide(color: _tealAccent),
+                              padding: const EdgeInsets.symmetric(vertical: 11),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
                             ),
                             onPressed: () =>
                                 _ambilFotoProduk(ImageSource.camera),
@@ -350,11 +419,18 @@ class _FormProdukPageState extends State<FormProdukPage> {
                             ),
                             label: const Text(
                               'Galeri Foto',
-                              style: TextStyle(fontSize: 12),
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: _warnaUtama,
+                              backgroundColor: _emeraldDark,
                               foregroundColor: Colors.white,
+                              padding: const EdgeInsets.symmetric(vertical: 11),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
                             ),
                             onPressed: () =>
                                 _ambilFotoProduk(ImageSource.gallery),
@@ -371,12 +447,15 @@ class _FormProdukPageState extends State<FormProdukPage> {
               TextFormField(
                 controller: _kodeController,
                 readOnly: _isEditMode,
-                decoration: _dekorasi('Kode Obat / Barcode', Icons.qr_code)
-                    .copyWith(
-                      fillColor: _isEditMode
-                          ? Colors.grey.shade100
-                          : Colors.white,
-                    ),
+                style: const TextStyle(
+                  color: _textPrimary,
+                  fontWeight: FontWeight.w600,
+                ),
+                decoration: _dekorasi(
+                  'Kode Obat / Barcode',
+                  Icons.qr_code,
+                  fillColor: _isEditMode ? _bgLight : _surfaceWhite,
+                ),
                 validator: (val) => val == null || val.trim().isEmpty
                     ? 'Kode wajib diisi'
                     : null,
@@ -386,6 +465,7 @@ class _FormProdukPageState extends State<FormProdukPage> {
               // 2. Nama dagang
               TextFormField(
                 controller: _namaController,
+                style: const TextStyle(color: _textPrimary),
                 decoration: _dekorasi(
                   'Nama Obat (Nama Dagang)',
                   Icons.medication_outlined,
@@ -399,6 +479,7 @@ class _FormProdukPageState extends State<FormProdukPage> {
               // 3. Nama generik
               TextFormField(
                 controller: _generikController,
+                style: const TextStyle(color: _textPrimary),
                 decoration: _dekorasi(
                   'Nama Generik / Zat Aktif (opsional)',
                   Icons.science_outlined,
@@ -414,6 +495,7 @@ class _FormProdukPageState extends State<FormProdukPage> {
                     child: DropdownButtonFormField<String>(
                       initialValue: _kategoriTerpilih,
                       isExpanded: true,
+                      dropdownColor: _surfaceWhite,
                       decoration: _dekorasi(
                         'Golongan',
                         Icons.category_outlined,
@@ -422,7 +504,11 @@ class _FormProdukPageState extends State<FormProdukPage> {
                           .map(
                             (k) => DropdownMenuItem(
                               value: k,
-                              child: Text(k, overflow: TextOverflow.ellipsis),
+                              child: Text(
+                                k,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(color: _textPrimary),
+                              ),
                             ),
                           )
                           .toList(),
@@ -442,10 +528,17 @@ class _FormProdukPageState extends State<FormProdukPage> {
                     child: DropdownButtonFormField<String>(
                       initialValue: _satuanTerpilih,
                       isExpanded: true,
+                      dropdownColor: _surfaceWhite,
                       decoration: _dekorasi('Satuan', Icons.straighten),
                       items: _satuanList
                           .map(
-                            (s) => DropdownMenuItem(value: s, child: Text(s)),
+                            (s) => DropdownMenuItem(
+                              value: s,
+                              child: Text(
+                                s,
+                                style: const TextStyle(color: _textPrimary),
+                              ),
+                            ),
                           )
                           .toList(),
                       onChanged: (val) {
@@ -455,31 +548,41 @@ class _FormProdukPageState extends State<FormProdukPage> {
                   ),
                 ],
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 12),
 
               // 5. Switch resep
               Container(
                 decoration: BoxDecoration(
-                  color: _perluResep ? Colors.red.shade50 : Colors.white,
-                  borderRadius: BorderRadius.circular(10),
+                  color: _perluResep ? const Color(0xFFFFF1F2) : _surfaceWhite,
+                  borderRadius: BorderRadius.circular(12),
                   border: Border.all(
                     color: _perluResep
-                        ? Colors.red.shade200
-                        : Colors.grey.shade300,
+                        ? _dangerColor.withValues(alpha: 0.45)
+                        : _borderSoft,
                   ),
                 ),
-                child: SwitchListTile(
-                  title: const Text(
-                    'Wajib Resep Dokter',
-                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                child: Material(
+                  type: MaterialType.transparency,
+                  borderRadius: BorderRadius.circular(12),
+                  clipBehavior: Clip.antiAlias,
+                  child: SwitchListTile(
+                    title: const Text(
+                      'Wajib Resep Dokter',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        color: _textPrimary,
+                      ),
+                    ),
+                    subtitle: const Text(
+                      'Kasir akan meminta konfirmasi resep saat obat dijual',
+                      style: TextStyle(fontSize: 11, color: _textMuted),
+                    ),
+                    value: _perluResep,
+                    activeThumbColor: Colors.white,
+                    activeTrackColor: _dangerColor,
+                    onChanged: (val) => setState(() => _perluResep = val),
                   ),
-                  subtitle: const Text(
-                    'Kasir akan meminta konfirmasi resep saat obat dijual',
-                    style: TextStyle(fontSize: 11),
-                  ),
-                  value: _perluResep,
-                  activeThumbColor: Colors.red.shade700,
-                  onChanged: (val) => setState(() => _perluResep = val),
                 ),
               ),
               const SizedBox(height: 16),
@@ -492,6 +595,7 @@ class _FormProdukPageState extends State<FormProdukPage> {
                       controller: _hargaBeliController,
                       keyboardType: TextInputType.number,
                       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      style: const TextStyle(color: _textPrimary),
                       decoration: _dekorasi(
                         'Harga Modal (Rp)',
                         Icons.monetization_on_outlined,
@@ -513,6 +617,7 @@ class _FormProdukPageState extends State<FormProdukPage> {
                       controller: _hargaJualController,
                       keyboardType: TextInputType.number,
                       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      style: const TextStyle(color: _textPrimary),
                       decoration: _dekorasi(
                         'Harga Jual (Rp)',
                         Icons.price_check,
@@ -540,6 +645,7 @@ class _FormProdukPageState extends State<FormProdukPage> {
                       controller: _stokController,
                       keyboardType: TextInputType.number,
                       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      style: const TextStyle(color: _textPrimary),
                       decoration: _dekorasi(
                         'Stok Fisik',
                         Icons.inventory_2_outlined,
@@ -555,6 +661,7 @@ class _FormProdukPageState extends State<FormProdukPage> {
                       controller: _stokMinController,
                       keyboardType: TextInputType.number,
                       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      style: const TextStyle(color: _textPrimary),
                       decoration: _dekorasi(
                         'Stok Minimum',
                         Icons.warning_amber_outlined,
@@ -573,6 +680,7 @@ class _FormProdukPageState extends State<FormProdukPage> {
                   Expanded(
                     child: TextFormField(
                       controller: _batchController,
+                      style: const TextStyle(color: _textPrimary),
                       decoration: _dekorasi('Nomor Batch', Icons.tag),
                     ),
                   ),
@@ -582,6 +690,7 @@ class _FormProdukPageState extends State<FormProdukPage> {
                       controller: _expController,
                       readOnly: true,
                       onTap: _pilihTanggalExp,
+                      style: const TextStyle(color: _textPrimary),
                       decoration: _dekorasi(
                         'Kedaluwarsa',
                         Icons.event_busy_outlined,
@@ -600,6 +709,7 @@ class _FormProdukPageState extends State<FormProdukPage> {
                 controller: _diskonController,
                 keyboardType: TextInputType.number,
                 inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                style: const TextStyle(color: _textPrimary),
                 decoration: _dekorasi('Diskon (%)', Icons.discount_outlined),
                 validator: (val) {
                   final d = int.tryParse(val ?? '0') ?? 0;
@@ -616,7 +726,7 @@ class _FormProdukPageState extends State<FormProdukPage> {
                 child: ElevatedButton.icon(
                   onPressed: _sedangMenyimpan ? null : _simpanKeDatabase,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: _warnaUtama,
+                    backgroundColor: _emeraldDark,
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -639,7 +749,7 @@ class _FormProdukPageState extends State<FormProdukPage> {
                   label: Text(
                     _isEditMode ? 'PERBARUI DATA OBAT' : 'SIMPAN OBAT',
                     style: const TextStyle(
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w800,
                       fontSize: 15,
                     ),
                   ),

@@ -1,5 +1,4 @@
 // Layar Riwayat Penjualan, Analitik Obat Terlaris & Ekspor CSV
-// Tema: Vice City Sunset (GTA VI Inspired Palette)
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -15,12 +14,15 @@ class RiwayatTransaksiPage extends StatefulWidget {
 }
 
 class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
-  static const _vicePink = Color(0xFFFF2A85);
-  static const _viceOrange = Color(0xFFFF7B54);
-  static const _vicePurple = Color(0xFF4C1D95);
-  static const _viceNight = Color(0xFF1E1B4B);
-  static const _viceCyan = Color(0xFF06B6D4);
-  static const _warnaLatar = Color(0xFFFDF8FF);
+  static const _bgLight = Color(0xFFF8FAFC);
+  static const _surfaceWhite = Color(0xFFFFFFFF);
+  static const _emeraldDark = Color(0xFF064E3B);
+  static const _tealAccent = Color(0xFF0D9488);
+  static const _mintSoft = Color(0xFFCCFBF1);
+  static const _borderSoft = Color(0xFFE2E8F0);
+  static const _textPrimary = Color(0xFF0F172A);
+  static const _textMuted = Color(0xFF64748B);
+  static const _dangerColor = Color(0xFFBE123C);
 
   static const _namaBulan = [
     '',
@@ -39,7 +41,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
   ];
 
   final _currency = NumberFormat.currency(
-    locale: 'en_US',
+    locale: 'id_ID',
     symbol: 'Rp ',
     decimalDigits: 0,
   );
@@ -142,7 +144,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
             style: TextStyle(
               fontSize: ukuran,
               fontWeight: tebal ? FontWeight.w800 : FontWeight.w500,
-              color: tebal ? _viceNight : const Color(0xFF64748B),
+              color: tebal ? _textPrimary : _textMuted,
             ),
           ),
           Text(
@@ -150,7 +152,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
             style: TextStyle(
               fontSize: ukuran,
               fontWeight: tebal ? FontWeight.w900 : FontWeight.w700,
-              color: warna ?? _viceNight,
+              color: warna ?? _textPrimary,
             ),
           ),
         ],
@@ -167,6 +169,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
       context: context,
       builder: (ctx) {
         return AlertDialog(
+          backgroundColor: _surfaceWhite,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(22),
           ),
@@ -175,12 +178,12 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF3E8FF),
+                  color: _mintSoft,
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: const Icon(
                   Icons.receipt_long_rounded,
-                  color: _vicePink,
+                  color: _emeraldDark,
                   size: 22,
                 ),
               ),
@@ -194,15 +197,12 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w900,
-                        color: _viceNight,
+                        color: _textPrimary,
                       ),
                     ),
                     Text(
                       _formatTanggal(trx.tanggalTransaksi),
-                      style: const TextStyle(
-                        fontSize: 11,
-                        color: Color(0xFF7E699A),
-                      ),
+                      style: const TextStyle(fontSize: 11, color: _textMuted),
                     ),
                   ],
                 ),
@@ -215,23 +215,30 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
+                  width: double.infinity,
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFAF5FF),
+                    color: _bgLight,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE9D5FF)),
+                    border: Border.all(color: _borderSoft),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         'Kasir: ${trx.namaKaryawan ?? "Kasir"}',
-                        style: const TextStyle(fontSize: 12),
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: _textPrimary,
+                        ),
                       ),
                       const SizedBox(height: 2),
                       Text(
                         'Pasien: ${trx.namaPelanggan ?? "Pasien Umum"}',
-                        style: const TextStyle(fontSize: 12),
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: _textPrimary,
+                        ),
                       ),
                       const SizedBox(height: 2),
                       Text(
@@ -239,7 +246,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                         style: const TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w800,
-                          color: _vicePurple,
+                          color: _emeraldDark,
                         ),
                       ),
                     ],
@@ -251,7 +258,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                   style: TextStyle(
                     fontWeight: FontWeight.w800,
                     fontSize: 13,
-                    color: _viceNight,
+                    color: _textPrimary,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -270,14 +277,14 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                                 style: const TextStyle(
                                   fontSize: 12.5,
                                   fontWeight: FontWeight.w700,
-                                  color: _viceNight,
+                                  color: _textPrimary,
                                 ),
                               ),
                               Text(
                                 '${_currency.format(d.hargaSatuan)} x ${d.jumlahQty}',
                                 style: const TextStyle(
                                   fontSize: 11,
-                                  color: Color(0xFF7E699A),
+                                  color: _textMuted,
                                 ),
                               ),
                             ],
@@ -288,19 +295,19 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                           style: const TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w800,
-                            color: _vicePurple,
+                            color: _emeraldDark,
                           ),
                         ),
                       ],
                     ),
                   ),
                 ),
-                const Divider(height: 22),
+                const Divider(height: 22, color: _borderSoft),
                 _barisNominal(
                   'Total Tagihan',
                   trx.totalBelanja,
                   tebal: true,
-                  warna: _vicePink,
+                  warna: _emeraldDark,
                   ukuran: 14.5,
                 ),
                 _barisNominal('Nominal Bayar', trx.nominalBayar),
@@ -308,7 +315,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                   'Kembalian',
                   trx.nominalKembali,
                   tebal: true,
-                  warna: const Color(0xFF059669),
+                  warna: _tealAccent,
                 ),
               ],
             ),
@@ -316,11 +323,11 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Tutup', style: TextStyle(color: Colors.grey)),
+              child: const Text('Tutup', style: TextStyle(color: _textMuted)),
             ),
             ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
-                backgroundColor: _vicePink,
+                backgroundColor: _emeraldDark,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(11),
@@ -349,33 +356,23 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _warnaLatar,
+      backgroundColor: _bgLight,
       appBar: AppBar(
         elevation: 0,
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        backgroundColor: _surfaceWhite,
+        surfaceTintColor: _surfaceWhite,
         title: Row(
           children: [
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [_vicePink, _viceOrange],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
+                color: _mintSoft,
                 borderRadius: BorderRadius.circular(11),
-                boxShadow: [
-                  BoxShadow(
-                    color: _vicePink.withValues(alpha: 0.32),
-                    blurRadius: 8,
-                    offset: const Offset(0, 3),
-                  ),
-                ],
+                border: Border.all(color: _tealAccent.withValues(alpha: 0.35)),
               ),
               child: const Icon(
                 Icons.receipt_long_rounded,
-                color: Colors.white,
+                color: _emeraldDark,
                 size: 20,
               ),
             ),
@@ -386,9 +383,9 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                 Text(
                   'Riwayat & Laporan',
                   style: TextStyle(
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w800,
                     fontSize: 17,
-                    color: _viceNight,
+                    color: _textPrimary,
                     letterSpacing: -0.3,
                   ),
                 ),
@@ -397,7 +394,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF8B5CF6),
+                    color: _tealAccent,
                   ),
                 ),
               ],
@@ -408,11 +405,12 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
           Container(
             margin: const EdgeInsets.only(right: 6),
             decoration: BoxDecoration(
-              color: const Color(0xFFF3E8FF),
+              color: _bgLight,
               borderRadius: BorderRadius.circular(11),
+              border: Border.all(color: _borderSoft),
             ),
             child: IconButton(
-              icon: const Icon(Icons.table_view_rounded, color: _vicePurple),
+              icon: const Icon(Icons.table_view_rounded, color: _emeraldDark),
               tooltip: 'Ekspor Rekap CSV',
               onPressed: () async {
                 final listTrx = await _transaksiFuture;
@@ -427,11 +425,12 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
           Container(
             margin: const EdgeInsets.only(right: 12),
             decoration: BoxDecoration(
-              color: const Color(0xFFF3E8FF),
+              color: _bgLight,
               borderRadius: BorderRadius.circular(11),
+              border: Border.all(color: _borderSoft),
             ),
             child: IconButton(
-              icon: const Icon(Icons.refresh_rounded, color: _vicePurple),
+              icon: const Icon(Icons.refresh_rounded, color: _emeraldDark),
               tooltip: 'Segarkan Laporan',
               onPressed: _muatDataRiwayat,
             ),
@@ -439,7 +438,8 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
         ],
       ),
       body: RefreshIndicator(
-        color: _vicePink,
+        color: _tealAccent,
+        backgroundColor: _surfaceWhite,
         onRefresh: () async => _muatDataRiwayat(),
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
@@ -470,25 +470,18 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                         padding: const EdgeInsets.symmetric(horizontal: 14),
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          gradient: aktif
-                              ? const LinearGradient(
-                                  colors: [_vicePurple, _vicePink],
-                                )
-                              : null,
-                          color: aktif ? null : Colors.white,
+                          color: aktif ? _emeraldDark : _surfaceWhite,
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
-                            color: aktif
-                                ? Colors.transparent
-                                : const Color(0xFFE9D5FF),
+                            color: aktif ? _emeraldDark : _borderSoft,
                           ),
                         ),
                         child: Text(
                           periode,
                           style: TextStyle(
                             fontSize: 12,
-                            fontWeight: FontWeight.w800,
-                            color: aktif ? Colors.white : _vicePurple,
+                            fontWeight: FontWeight.w700,
+                            color: aktif ? Colors.white : _textMuted,
                           ),
                         ),
                       ),
@@ -542,7 +535,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                                     label,
                                     style: TextStyle(
                                       color: Colors.white.withValues(
-                                        alpha: 0.78,
+                                        alpha: 0.82,
                                       ),
                                       fontSize: 10.5,
                                     ),
@@ -568,20 +561,14 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                     clipBehavior: Clip.antiAlias,
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
-                        colors: [
-                          _viceNight,
-                          _vicePurple,
-                          _vicePink,
-                          _viceOrange,
-                        ],
-                        stops: [0.0, 0.35, 0.72, 1.0],
+                        colors: [_emeraldDark, _tealAccent],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
                       borderRadius: BorderRadius.circular(22),
                       boxShadow: [
                         BoxShadow(
-                          color: _vicePink.withValues(alpha: 0.32),
+                          color: _emeraldDark.withValues(alpha: 0.18),
                           blurRadius: 16,
                           offset: const Offset(0, 7),
                         ),
@@ -597,15 +584,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                             height: 115,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              gradient: LinearGradient(
-                                colors: [
-                                  const Color(0xFFFDE047)
-                                      .withValues(alpha: 0.32),
-                                  _vicePink.withValues(alpha: 0.05),
-                                ],
-                                begin: Alignment.topCenter,
-                                end: Alignment.bottomCenter,
-                              ),
+                              color: _mintSoft.withValues(alpha: 0.16),
                             ),
                           ),
                         ),
@@ -622,7 +601,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                                     children: [
                                       const Icon(
                                         Icons.auto_awesome_rounded,
-                                        color: Color(0xFFFDE047),
+                                        color: _mintSoft,
                                         size: 16,
                                       ),
                                       const SizedBox(width: 6),
@@ -630,7 +609,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                                         'Omzet $_periodeTerpilih',
                                         style: TextStyle(
                                           color: Colors.white.withValues(
-                                            alpha: 0.85,
+                                            alpha: 0.88,
                                           ),
                                           fontSize: 12.5,
                                           fontWeight: FontWeight.w600,
@@ -644,7 +623,9 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                                       vertical: 4,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: _viceNight.withValues(alpha: 0.38),
+                                      color: Colors.white.withValues(
+                                        alpha: 0.16,
+                                      ),
                                       borderRadius: BorderRadius.circular(20),
                                       border: Border.all(
                                         color: Colors.white.withValues(
@@ -680,14 +661,14 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                                     Icons.receipt_rounded,
                                     'Total Faktur',
                                     '$totalTrx Trx',
-                                    const Color(0xFF67E8F9),
+                                    _mintSoft,
                                   ),
                                   const SizedBox(width: 10),
                                   statKotak(
                                     Icons.medication_rounded,
                                     'Obat Terjual',
                                     '$totalItem Item',
-                                    const Color(0xFFFDE047),
+                                    Colors.white,
                                   ),
                                 ],
                               ),
@@ -706,7 +687,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                 children: [
                   Icon(
                     Icons.local_fire_department_rounded,
-                    color: _vicePink,
+                    color: _tealAccent,
                     size: 21,
                   ),
                   SizedBox(width: 6),
@@ -714,8 +695,8 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                     'Top Obat Terlaris',
                     style: TextStyle(
                       fontSize: 15.5,
-                      fontWeight: FontWeight.w900,
-                      color: _viceNight,
+                      fontWeight: FontWeight.w800,
+                      color: _textPrimary,
                     ),
                   ),
                 ],
@@ -730,15 +711,15 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                       width: double.infinity,
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: _surfaceWhite,
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: const Color(0xFFF3E8FF)),
+                        border: Border.all(color: _borderSoft),
                       ),
                       child: const Row(
                         children: [
                           Icon(
                             Icons.insights_rounded,
-                            color: Color(0xFFA78BFA),
+                            color: _tealAccent,
                             size: 20,
                           ),
                           SizedBox(width: 10),
@@ -746,7 +727,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                             'Belum ada data penjualan obat.',
                             style: TextStyle(
                               fontSize: 12.5,
-                              color: Color(0xFF7E699A),
+                              color: _textMuted,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -761,12 +742,12 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                   return Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: _surfaceWhite,
                       borderRadius: BorderRadius.circular(18),
-                      border: Border.all(color: const Color(0xFFF3E8FF)),
+                      border: Border.all(color: _borderSoft),
                       boxShadow: [
                         BoxShadow(
-                          color: _vicePurple.withValues(alpha: 0.05),
+                          color: _emeraldDark.withValues(alpha: 0.04),
                           blurRadius: 12,
                           offset: const Offset(0, 4),
                         ),
@@ -791,14 +772,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                                 height: 28,
                                 alignment: Alignment.center,
                                 decoration: BoxDecoration(
-                                  gradient: i == 0
-                                      ? const LinearGradient(
-                                          colors: [_vicePink, _viceOrange],
-                                        )
-                                      : null,
-                                  color: i == 0
-                                      ? null
-                                      : const Color(0xFFF3E8FF),
+                                  color: i == 0 ? _emeraldDark : _mintSoft,
                                   borderRadius: BorderRadius.circular(9),
                                 ),
                                 child: Text(
@@ -806,7 +780,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                                   style: TextStyle(
                                     fontSize: 11,
                                     fontWeight: FontWeight.w900,
-                                    color: i == 0 ? Colors.white : _vicePurple,
+                                    color: i == 0 ? Colors.white : _emeraldDark,
                                   ),
                                 ),
                               ),
@@ -827,7 +801,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                                             style: const TextStyle(
                                               fontSize: 12.5,
                                               fontWeight: FontWeight.w800,
-                                              color: _viceNight,
+                                              color: _textPrimary,
                                             ),
                                           ),
                                         ),
@@ -837,7 +811,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                                           style: const TextStyle(
                                             fontSize: 12,
                                             fontWeight: FontWeight.w800,
-                                            color: _vicePink,
+                                            color: _emeraldDark,
                                           ),
                                         ),
                                       ],
@@ -853,14 +827,12 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                                             child: LinearProgressIndicator(
                                               value: rasio,
                                               minHeight: 5,
-                                              backgroundColor: const Color(
-                                                0xFFF3E8FF,
-                                              ),
+                                              backgroundColor: _bgLight,
                                               valueColor:
                                                   AlwaysStoppedAnimation<Color>(
                                                     i == 0
-                                                        ? _vicePink
-                                                        : _vicePurple,
+                                                        ? _emeraldDark
+                                                        : _tealAccent,
                                                   ),
                                             ),
                                           ),
@@ -871,7 +843,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                                           style: const TextStyle(
                                             fontSize: 10.5,
                                             fontWeight: FontWeight.w700,
-                                            color: Color(0xFF7E699A),
+                                            color: _textMuted,
                                           ),
                                         ),
                                       ],
@@ -894,7 +866,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                 children: [
                   const Icon(
                     Icons.history_rounded,
-                    color: _vicePurple,
+                    color: _emeraldDark,
                     size: 21,
                   ),
                   const SizedBox(width: 6),
@@ -902,8 +874,8 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                     'Daftar Faktur ($_periodeTerpilih)',
                     style: const TextStyle(
                       fontSize: 15.5,
-                      fontWeight: FontWeight.w900,
-                      color: _viceNight,
+                      fontWeight: FontWeight.w800,
+                      color: _textPrimary,
                     ),
                   ),
                 ],
@@ -916,7 +888,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                     return const Center(
                       child: Padding(
                         padding: EdgeInsets.all(32),
-                        child: CircularProgressIndicator(color: _vicePink),
+                        child: CircularProgressIndicator(color: _tealAccent),
                       ),
                     );
                   }
@@ -924,7 +896,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                     return Center(
                       child: Text(
                         'Terjadi kesalahan: ${snapshot.error}',
-                        style: const TextStyle(color: _vicePink),
+                        style: const TextStyle(color: _dangerColor),
                       ),
                     );
                   }
@@ -941,29 +913,29 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                       width: double.infinity,
                       padding: const EdgeInsets.symmetric(vertical: 36),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: _surfaceWhite,
                         borderRadius: BorderRadius.circular(18),
-                        border: Border.all(color: const Color(0xFFF3E8FF)),
+                        border: Border.all(color: _borderSoft),
                       ),
                       child: Column(
                         children: [
                           Container(
                             padding: const EdgeInsets.all(14),
                             decoration: const BoxDecoration(
-                              color: Color(0xFFF3E8FF),
+                              color: _mintSoft,
                               shape: BoxShape.circle,
                             ),
                             child: const Icon(
                               Icons.receipt_long_rounded,
                               size: 38,
-                              color: _vicePink,
+                              color: _emeraldDark,
                             ),
                           ),
                           const SizedBox(height: 10),
                           Text(
                             'Belum ada transaksi pada periode $_periodeTerpilih',
                             style: const TextStyle(
-                              color: _vicePurple,
+                              color: _emeraldDark,
                               fontWeight: FontWeight.w700,
                               fontSize: 13.5,
                             ),
@@ -971,10 +943,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                           const SizedBox(height: 4),
                           const Text(
                             'Transaksi dari menu Kasir akan otomatis muncul di sini.',
-                            style: TextStyle(
-                              color: Color(0xFF7E699A),
-                              fontSize: 11.5,
-                            ),
+                            style: TextStyle(color: _textMuted, fontSize: 11.5),
                           ),
                         ],
                       ),
@@ -993,24 +962,24 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                       final Color warnaBadge;
                       final Color bgBadge;
                       if (metode == 'TUNAI') {
-                        warnaBadge = const Color(0xFF047857);
-                        bgBadge = const Color(0xFFD1FAE5);
+                        warnaBadge = _emeraldDark;
+                        bgBadge = _mintSoft;
                       } else if (metode == 'QRIS') {
-                        warnaBadge = _vicePink;
-                        bgBadge = const Color(0xFFFCE7F3);
+                        warnaBadge = _tealAccent;
+                        bgBadge = const Color(0xFFE0F2FE);
                       } else {
-                        warnaBadge = const Color(0xFF1D4ED8);
-                        bgBadge = const Color(0xFFDBEAFE);
+                        warnaBadge = const Color(0xFF0F766E);
+                        bgBadge = const Color(0xFFF0FDFA);
                       }
 
                       return Container(
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: _surfaceWhite,
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: const Color(0xFFF3E8FF)),
+                          border: Border.all(color: _borderSoft),
                           boxShadow: [
                             BoxShadow(
-                              color: _vicePurple.withValues(alpha: 0.04),
+                              color: _emeraldDark.withValues(alpha: 0.04),
                               blurRadius: 10,
                               offset: const Offset(0, 3),
                             ),
@@ -1026,17 +995,12 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                                 Container(
                                   padding: const EdgeInsets.all(10),
                                   decoration: BoxDecoration(
-                                    gradient: const LinearGradient(
-                                      colors: [
-                                        Color(0xFFF3E8FF),
-                                        Color(0xFFFCE7F3),
-                                      ],
-                                    ),
+                                    color: _mintSoft.withValues(alpha: 0.65),
                                     borderRadius: BorderRadius.circular(12),
                                   ),
                                   child: const Icon(
                                     Icons.point_of_sale_rounded,
-                                    color: _vicePurple,
+                                    color: _emeraldDark,
                                     size: 22,
                                   ),
                                 ),
@@ -1054,7 +1018,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                                               style: const TextStyle(
                                                 fontWeight: FontWeight.w800,
                                                 fontSize: 13,
-                                                color: _viceNight,
+                                                color: _textPrimary,
                                               ),
                                               overflow: TextOverflow.ellipsis,
                                             ),
@@ -1086,7 +1050,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                                         '${_formatTanggal(trx.tanggalTransaksi)} • ${trx.totalItem} Item',
                                         style: const TextStyle(
                                           fontSize: 11,
-                                          color: Color(0xFF7E699A),
+                                          color: _textMuted,
                                         ),
                                       ),
                                       const SizedBox(height: 2),
@@ -1094,7 +1058,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                                         'Kasir: ${trx.namaKaryawan ?? "-"} • ${trx.namaPelanggan ?? "Pasien Umum"}',
                                         style: const TextStyle(
                                           fontSize: 11,
-                                          color: Color(0xFF64748B),
+                                          color: _textMuted,
                                         ),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
@@ -1110,7 +1074,7 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                                       _currency.format(trx.totalBelanja),
                                       style: const TextStyle(
                                         fontWeight: FontWeight.w900,
-                                        color: _vicePink,
+                                        color: _emeraldDark,
                                         fontSize: 13.5,
                                       ),
                                     ),
@@ -1123,13 +1087,13 @@ class _RiwayatTransaksiPageState extends State<RiwayatTransaksiPage> {
                                           style: TextStyle(
                                             fontSize: 10.5,
                                             fontWeight: FontWeight.w700,
-                                            color: _viceCyan,
+                                            color: _tealAccent,
                                           ),
                                         ),
                                         Icon(
                                           Icons.chevron_right_rounded,
                                           size: 15,
-                                          color: _viceCyan,
+                                          color: _tealAccent,
                                         ),
                                       ],
                                     ),

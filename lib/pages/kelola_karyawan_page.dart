@@ -13,6 +13,16 @@ class KelolaKaryawanPage extends StatefulWidget {
 }
 
 class _KelolaKaryawanPageState extends State<KelolaKaryawanPage> {
+  static const _bgLight = Color(0xFFF8FAFC);
+  static const _surfaceWhite = Color(0xFFFFFFFF);
+  static const _emeraldDark = Color(0xFF064E3B);
+  static const _tealAccent = Color(0xFF0D9488);
+  static const _mintSoft = Color(0xFFCCFBF1);
+  static const _borderSoft = Color(0xFFE2E8F0);
+  static const _textPrimary = Color(0xFF0F172A);
+  static const _textMuted = Color(0xFF64748B);
+  static const _dangerColor = Color(0xFFBE123C);
+
   static const _perans = ['Kasir', 'Apoteker', 'Manajer'];
 
   late Future<List<Karyawan>> _future;
@@ -42,8 +52,47 @@ class _KelolaKaryawanPageState extends State<KelolaKaryawanPage> {
 
   void _pesan(String teks, {Color? warna}) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(teks), backgroundColor: warna));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          teks,
+          style: const TextStyle(fontWeight: FontWeight.w600),
+        ),
+        backgroundColor: warna ?? _emeraldDark,
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      ),
+    );
+  }
+
+  InputDecoration _dekorasiForm(String label, IconData icon) {
+    return InputDecoration(
+      labelText: label,
+      labelStyle: const TextStyle(color: _textMuted, fontSize: 13),
+      floatingLabelStyle: const TextStyle(
+        color: _emeraldDark,
+        fontWeight: FontWeight.w700,
+      ),
+      prefixIcon: Icon(icon, color: _tealAccent, size: 20),
+      filled: true,
+      fillColor: _bgLight,
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: _borderSoft),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: _tealAccent, width: 1.6),
+      ),
+      errorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: _dangerColor),
+      ),
+      focusedErrorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: _dangerColor, width: 1.6),
+      ),
+    );
   }
 
   // Minta PIN sebelum karyawan dijadikan kasir aktif
@@ -52,28 +101,48 @@ class _KelolaKaryawanPageState extends State<KelolaKaryawanPage> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('PIN ${k.namaKaryawan}'),
+        backgroundColor: _surfaceWhite,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: Text(
+          'PIN ${k.namaKaryawan}',
+          style: const TextStyle(
+            fontWeight: FontWeight.w800,
+            fontSize: 16.5,
+            color: _textPrimary,
+          ),
+        ),
         content: TextField(
           controller: ctrl,
           autofocus: true,
           obscureText: true,
           keyboardType: TextInputType.number,
-          decoration: const InputDecoration(labelText: 'Masukkan PIN'),
+          style: const TextStyle(color: _textPrimary),
+          decoration: _dekorasiForm('Masukkan PIN', Icons.lock_outline_rounded),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Batal'),
+            child: const Text('Batal', style: TextStyle(color: _textMuted)),
           ),
           FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: _emeraldDark,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(11),
+              ),
+            ),
             onPressed: () => Navigator.pop(ctx, ctrl.text == k.pin),
-            child: const Text('Masuk'),
+            child: const Text(
+              'Masuk',
+              style: TextStyle(fontWeight: FontWeight.w700),
+            ),
           ),
         ],
       ),
     );
     if (ok == false) {
-      _pesan('PIN salah atau dibatalkan', warna: Colors.red);
+      _pesan('PIN salah atau dibatalkan', warna: _dangerColor);
     }
     return ok == true;
   }
@@ -102,7 +171,18 @@ class _KelolaKaryawanPageState extends State<KelolaKaryawanPage> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setD) => AlertDialog(
-          title: Text(k == null ? 'Tambah Karyawan' : 'Ubah Karyawan'),
+          backgroundColor: _surfaceWhite,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+          title: Text(
+            k == null ? 'Tambah Karyawan' : 'Ubah Karyawan',
+            style: const TextStyle(
+              fontWeight: FontWeight.w800,
+              fontSize: 16.5,
+              color: _textPrimary,
+            ),
+          ),
           content: SingleChildScrollView(
             child: Form(
               key: formKey,
@@ -111,27 +191,45 @@ class _KelolaKaryawanPageState extends State<KelolaKaryawanPage> {
                 children: [
                   TextFormField(
                     controller: nama,
-                    decoration: const InputDecoration(
-                      labelText: 'Nama karyawan',
+                    style: const TextStyle(color: _textPrimary),
+                    decoration: _dekorasiForm(
+                      'Nama karyawan',
+                      Icons.person_outline_rounded,
                     ),
                     validator: (v) =>
                         (v == null || v.trim().isEmpty) ? 'Wajib diisi' : null,
                   ),
+                  const SizedBox(height: 12),
                   TextFormField(
                     controller: pin,
                     keyboardType: TextInputType.number,
                     maxLength: 6,
-                    decoration: const InputDecoration(
-                      labelText: 'PIN (4-6 angka)',
+                    style: const TextStyle(color: _textPrimary),
+                    decoration: _dekorasiForm(
+                      'PIN (4-6 angka)',
+                      Icons.pin_outlined,
                     ),
                     validator: (v) =>
                         (v == null || v.length < 4) ? 'Minimal 4 angka' : null,
                   ),
+                  const SizedBox(height: 12),
                   DropdownButtonFormField<String>(
                     value: peran,
-                    decoration: const InputDecoration(labelText: 'Peran'),
+                    dropdownColor: _surfaceWhite,
+                    decoration: _dekorasiForm(
+                      'Peran',
+                      Icons.work_outline_rounded,
+                    ),
                     items: _perans
-                        .map((p) => DropdownMenuItem(value: p, child: Text(p)))
+                        .map(
+                          (p) => DropdownMenuItem(
+                            value: p,
+                            child: Text(
+                              p,
+                              style: const TextStyle(color: _textPrimary),
+                            ),
+                          ),
+                        )
                         .toList(),
                     onChanged: (v) {
                       setD(() {
@@ -146,13 +244,23 @@ class _KelolaKaryawanPageState extends State<KelolaKaryawanPage> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Batal'),
+              child: const Text('Batal', style: TextStyle(color: _textMuted)),
             ),
             FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: _emeraldDark,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(11),
+                ),
+              ),
               onPressed: () {
                 if (formKey.currentState!.validate()) Navigator.pop(ctx, true);
               },
-              child: const Text('Simpan'),
+              child: const Text(
+                'Simpan',
+                style: TextStyle(fontWeight: FontWeight.w700),
+              ),
             ),
           ],
         ),
@@ -180,26 +288,40 @@ class _KelolaKaryawanPageState extends State<KelolaKaryawanPage> {
     if (k.id == _aktifId) {
       _pesan(
         'Karyawan yang sedang bertugas tidak bisa dihapus',
-        warna: Colors.orange.shade800,
+        warna: const Color(0xFFB45309),
       );
       return;
     }
     if (jumlahKaryawan <= 1) {
-      _pesan('Minimal harus ada satu karyawan', warna: Colors.orange.shade800);
+      _pesan('Minimal harus ada satu karyawan', warna: const Color(0xFFB45309));
       return;
     }
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Hapus karyawan?'),
-        content: Text('${k.namaKaryawan} akan dihapus dari daftar.'),
+        backgroundColor: _surfaceWhite,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: const Text(
+          'Hapus karyawan?',
+          style: TextStyle(fontWeight: FontWeight.w800, color: _textPrimary),
+        ),
+        content: Text(
+          '${k.namaKaryawan} akan dihapus dari daftar.',
+          style: const TextStyle(color: _textMuted),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Batal'),
+            child: const Text('Batal', style: TextStyle(color: _textMuted)),
           ),
           FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: Colors.red),
+            style: FilledButton.styleFrom(
+              backgroundColor: _dangerColor,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(11),
+              ),
+            ),
             onPressed: () => Navigator.pop(ctx, true),
             child: const Text('Hapus'),
           ),
@@ -214,66 +336,143 @@ class _KelolaKaryawanPageState extends State<KelolaKaryawanPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
-      appBar: AppBar(title: const Text('Kelola Karyawan')),
+      backgroundColor: _bgLight,
+      appBar: AppBar(
+        elevation: 0,
+        backgroundColor: _surfaceWhite,
+        surfaceTintColor: _surfaceWhite,
+        foregroundColor: _emeraldDark,
+        title: const Text(
+          'Kelola Karyawan',
+          style: TextStyle(
+            fontWeight: FontWeight.w800,
+            fontSize: 17,
+            color: _textPrimary,
+          ),
+        ),
+        bottom: const PreferredSize(
+          preferredSize: Size.fromHeight(1),
+          child: Divider(height: 1, color: _borderSoft),
+        ),
+      ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _form(),
-        backgroundColor: const Color(0xFF1E3A8A),
+        backgroundColor: _emeraldDark,
         foregroundColor: Colors.white,
-        icon: const Icon(Icons.person_add_alt_1),
-        label: const Text('Tambah Karyawan'),
+        elevation: 3,
+        icon: const Icon(Icons.person_add_alt_1_rounded),
+        label: const Text(
+          'Tambah Karyawan',
+          style: TextStyle(fontWeight: FontWeight.w700),
+        ),
       ),
       body: FutureBuilder<List<Karyawan>>(
         future: _future,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
+            return const Center(
+              child: CircularProgressIndicator(color: _tealAccent),
+            );
           }
           final daftar = snapshot.data ?? [];
           if (daftar.isEmpty) {
-            return const Center(child: Text('Belum ada karyawan'));
+            return const Center(
+              child: Text(
+                'Belum ada karyawan',
+                style: TextStyle(
+                  color: _textMuted,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            );
           }
           return ListView.separated(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 90),
             itemCount: daftar.length,
-            separatorBuilder: (context, index) => const SizedBox(height: 8),
+            separatorBuilder: (context, index) => const SizedBox(height: 10),
             itemBuilder: (context, i) {
               final k = daftar[i];
               final aktif = k.id == _aktifId;
-              return Card(
-                elevation: 1,
-                color: Colors.white,
-                child: ListTile(
-                  leading: CircleAvatar(
-                    backgroundColor: aktif
-                        ? Colors.green.shade100
-                        : const Color(0xFF1E3A8A).withValues(alpha: 0.1),
-                    child: Icon(
-                      aktif ? Icons.check_circle : Icons.badge_outlined,
-                      color: aktif ? Colors.green : const Color(0xFF1E3A8A),
+              return Container(
+                decoration: BoxDecoration(
+                  color: _surfaceWhite,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: aktif ? _tealAccent : _borderSoft,
+                    width: aktif ? 1.6 : 1.0,
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: _emeraldDark.withValues(alpha: 0.04),
+                      blurRadius: 10,
+                      offset: const Offset(0, 3),
                     ),
-                  ),
-                  title: Text(
-                    k.namaKaryawan,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  subtitle: Text(aktif ? '${k.peran} • Bertugas' : k.peran),
-                  onTap: () => _jadikanAktif(k),
-                  trailing: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      IconButton(
-                        icon: const Icon(Icons.edit_outlined),
-                        onPressed: () => _form(k),
-                      ),
-                      IconButton(
-                        icon: const Icon(
-                          Icons.delete_outline,
-                          color: Colors.red,
+                  ],
+                ),
+                child: Material(
+                  type: MaterialType.transparency,
+                  borderRadius: BorderRadius.circular(16),
+                  clipBehavior: Clip.antiAlias,
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 6,
+                    ),
+                    leading: Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: aktif ? _mintSoft : _bgLight,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: aktif
+                              ? _tealAccent.withValues(alpha: 0.4)
+                              : _borderSoft,
                         ),
-                        onPressed: () => _hapus(k, daftar.length),
                       ),
-                    ],
+                      child: Icon(
+                        aktif
+                            ? Icons.check_circle_rounded
+                            : Icons.badge_outlined,
+                        color: aktif ? _emeraldDark : _tealAccent,
+                      ),
+                    ),
+                    title: Text(
+                      k.namaKaryawan,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        color: _textPrimary,
+                        fontSize: 14,
+                      ),
+                    ),
+                    subtitle: Text(
+                      aktif ? '${k.peran} • Bertugas' : k.peran,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: aktif ? FontWeight.w700 : FontWeight.w500,
+                        color: aktif ? _emeraldDark : _textMuted,
+                      ),
+                    ),
+                    onTap: () => _jadikanAktif(k),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          icon: const Icon(
+                            Icons.edit_outlined,
+                            color: _emeraldDark,
+                          ),
+                          onPressed: () => _form(k),
+                        ),
+                        IconButton(
+                          icon: const Icon(
+                            Icons.delete_outline_rounded,
+                            color: _dangerColor,
+                          ),
+                          onPressed: () => _hapus(k, daftar.length),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               );

@@ -15,12 +15,14 @@ class SplashScreenPage extends StatefulWidget {
 
 class _SplashScreenPageState extends State<SplashScreenPage>
     with SingleTickerProviderStateMixin {
-  static const _sunsetNight = Color(0xFF0F0C29);
-  static const _sunsetPurple = Color(0xFF302B63);
-  static const _sunsetPink = Color(0xFFFF2A85);
-  static const _sunsetOrange = Color(0xFFFF7B54);
-  static const _sunsetCyan = Color(0xFF22D3EE);
-  static const _sunsetGold = Color(0xFFFDE047);
+  static const _bgLight = Color(0xFFF8FAFC);
+  static const _surfaceWhite = Color(0xFFFFFFFF);
+  static const _emeraldDark = Color(0xFF064E3B);
+  static const _tealAccent = Color(0xFF0D9488);
+  static const _mintSoft = Color(0xFFCCFBF1);
+  static const _borderSoft = Color(0xFFE2E8F0);
+  static const _textPrimary = Color(0xFF0F172A);
+  static const _textMuted = Color(0xFF475569);
 
   static const int _totalDetik = 10;
   int _sisaDetik = _totalDetik;
@@ -30,28 +32,48 @@ class _SplashScreenPageState extends State<SplashScreenPage>
 
   Timer? _countdownTimer;
   Timer? _smoothProgressTimer;
-  late AnimationController _pulseController;
-  late Animation<double> _pulseAnimation;
+  late final AnimationController _entranceController;
+  late final Animation<double> _fadeEntrance;
+  late final Animation<double> _scaleLogo;
+  late final Animation<Offset> _slideContent;
 
   final List<String> _tahapPemuatan = const [
-    'Menyiapkan database & katalog obat premium...',
+    'Menyiapkan database & katalog obat...',
     'Memverifikasi stok & tanggal kedaluwarsa...',
     'Menyelaraskan modul kasir POS & struk 58mm...',
-    'Sistem Apotek Medika siap melayani pasien...',
+    'Sistem apotek siap melayani pasien...',
   ];
 
   @override
   void initState() {
     super.initState();
-    _pulseController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1600),
-    )..repeat(reverse: true);
 
-    _pulseAnimation = Tween<double>(begin: 0.96, end: 1.05).animate(
-      CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
+    _entranceController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1100),
     );
 
+    _fadeEntrance = CurvedAnimation(
+      parent: _entranceController,
+      curve: Curves.easeOutCubic,
+    );
+
+    _scaleLogo = Tween<double>(begin: 0.94, end: 1.0).animate(
+      CurvedAnimation(
+        parent: _entranceController,
+        curve: const Interval(0.0, 0.75, curve: Curves.easeOutCubic),
+      ),
+    );
+
+    _slideContent =
+        Tween<Offset>(begin: const Offset(0, 0.06), end: Offset.zero).animate(
+          CurvedAnimation(
+            parent: _entranceController,
+            curve: const Interval(0.15, 1.0, curve: Curves.easeOutCubic),
+          ),
+        );
+
+    _entranceController.forward();
     _inisialisasiSistem();
     _mulaiTimer10Detik();
   }
@@ -117,10 +139,16 @@ class _SplashScreenPageState extends State<SplashScreenPage>
 
     Navigator.of(context).pushReplacement(
       PageRouteBuilder(
-        transitionDuration: const Duration(milliseconds: 650),
+        transitionDuration: const Duration(milliseconds: 500),
         pageBuilder: (_, _, _) => const MainNavigationPage(),
         transitionsBuilder: (_, animation, _, child) {
-          return FadeTransition(opacity: animation, child: child);
+          return FadeTransition(
+            opacity: CurvedAnimation(
+              parent: animation,
+              curve: Curves.easeInOut,
+            ),
+            child: child,
+          );
         },
       ),
     );
@@ -130,7 +158,7 @@ class _SplashScreenPageState extends State<SplashScreenPage>
   void dispose() {
     _countdownTimer?.cancel();
     _smoothProgressTimer?.cancel();
-    _pulseController.dispose();
+    _entranceController.dispose();
     super.dispose();
   }
 
@@ -148,360 +176,373 @@ class _SplashScreenPageState extends State<SplashScreenPage>
     final isDesktop = lebarLayar >= 720;
 
     return Scaffold(
-      body: Container(
-        width: double.infinity,
-        height: double.infinity,
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: [
-              _sunsetNight,
-              _sunsetPurple,
-              Color(0xFF6B21A8),
-              Color(0xFFBE185D),
-              _sunsetOrange,
-            ],
-            stops: [0.0, 0.32, 0.62, 0.85, 1.0],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
+      backgroundColor: _bgLight,
+      body: Stack(
+        children: [
+          // Aksen lembut mint di pojok kanan atas
+          Positioned(
+            right: isDesktop ? 90 : -55,
+            top: isDesktop ? 48 : -45,
+            child: Container(
+              width: isDesktop ? 240 : 180,
+              height: isDesktop ? 240 : 180,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: _mintSoft.withValues(alpha: 0.55),
+              ),
+            ),
           ),
-        ),
-        child: Stack(
-          children: [
-            // Ornamen Matahari Senja di kanan atas
-            Positioned(
-              right: isDesktop ? 80 : -45,
-              top: isDesktop ? 40 : -35,
-              child: Container(
-                width: isDesktop ? 260 : 200,
-                height: isDesktop ? 260 : 200,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: LinearGradient(
-                    colors: [
-                      _sunsetGold.withValues(alpha: 0.42),
-                      _sunsetPink.withValues(alpha: 0.12),
-                      Colors.transparent,
-                    ],
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                  ),
-                ),
+
+          // Aksen lembut teal muda di pojok kiri bawah
+          Positioned(
+            left: isDesktop ? 80 : -65,
+            bottom: isDesktop ? 48 : -55,
+            child: Container(
+              width: isDesktop ? 250 : 190,
+              height: isDesktop ? 250 : 190,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: _tealAccent.withValues(alpha: 0.08),
               ),
             ),
+          ),
 
-            // Pendar cahaya Neon Cyan di kiri bawah
-            Positioned(
-              left: isDesktop ? 70 : -60,
-              bottom: isDesktop ? 40 : -50,
-              child: Container(
-                width: isDesktop ? 280 : 210,
-                height: isDesktop ? 280 : 210,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      _sunsetCyan.withValues(alpha: 0.25),
-                      Colors.transparent,
-                    ],
-                  ),
+          SafeArea(
+            child: Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 20,
                 ),
-              ),
-            ),
-
-            // Kartu Utama Glassmorphism di Tengah
-            SafeArea(
-              child: Center(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 24,
-                    vertical: 20,
-                  ),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 460),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 28,
-                        vertical: 34,
-                      ),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF141033).withValues(alpha: 0.62),
-                        borderRadius: BorderRadius.circular(30),
-                        border: Border.all(
-                          color: Colors.white.withValues(alpha: 0.22),
-                          width: 1.5,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 460),
+                  child: FadeTransition(
+                    opacity: _fadeEntrance,
+                    child: SlideTransition(
+                      position: _slideContent,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 28,
+                          vertical: 34,
                         ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.4),
-                            blurRadius: 32,
-                            offset: const Offset(0, 14),
-                          ),
-                          BoxShadow(
-                            color: _sunsetPink.withValues(alpha: 0.22),
-                            blurRadius: 28,
-                            spreadRadius: -4,
-                          ),
-                        ],
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          // Badge Premium
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 14,
-                              vertical: 6,
+                        decoration: BoxDecoration(
+                          color: _surfaceWhite,
+                          borderRadius: BorderRadius.circular(24),
+                          border: Border.all(color: _borderSoft),
+                          boxShadow: [
+                            BoxShadow(
+                              color: _emeraldDark.withValues(alpha: 0.06),
+                              blurRadius: 28,
+                              offset: const Offset(0, 12),
                             ),
-                            decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: 0.1),
-                              borderRadius: BorderRadius.circular(20),
-                              border: Border.all(
-                                color: _sunsetGold.withValues(alpha: 0.45),
+                          ],
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            // Badge Klinis Bersih
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 5,
                               ),
-                            ),
-                            child: const Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  Icons.auto_awesome_rounded,
-                                  color: _sunsetGold,
-                                  size: 14,
-                                ),
-                                SizedBox(width: 6),
-                                Text(
-                                  'PREMIUM PHARMACY & POS',
-                                  style: TextStyle(
-                                    color: _sunsetGold,
-                                    fontSize: 10.5,
-                                    fontWeight: FontWeight.w800,
-                                    letterSpacing: 1.2,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(height: 26),
-
-                          // Logo Apotek dengan Animasi Denyut
-                          ScaleTransition(
-                            scale: _pulseAnimation,
-                            child: Container(
-                              width: 104,
-                              height: 104,
                               decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                gradient: const LinearGradient(
-                                  colors: [
-                                    _sunsetPink,
-                                    _sunsetOrange,
-                                    _sunsetGold,
-                                  ],
-                                  begin: Alignment.topLeft,
-                                  end: Alignment.bottomRight,
-                                ),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: _sunsetPink.withValues(alpha: 0.55),
-                                    blurRadius: 26,
-                                    offset: const Offset(0, 8),
+                                color: _mintSoft,
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: const Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.verified_user_rounded,
+                                    color: _emeraldDark,
+                                    size: 14,
+                                  ),
+                                  SizedBox(width: 6),
+                                  Text(
+                                    'PHARMACY POINT OF SALE',
+                                    style: TextStyle(
+                                      color: _emeraldDark,
+                                      fontSize: 10.5,
+                                      fontWeight: FontWeight.w700,
+                                      letterSpacing: 1.1,
+                                    ),
                                   ),
                                 ],
                               ),
-                              padding: const EdgeInsets.all(4),
-                              child: Container(
-                                decoration: const BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: _sunsetNight,
-                                ),
-                                child: const Icon(
-                                  Icons.local_pharmacy_rounded,
-                                  size: 48,
-                                  color: Colors.white,
-                                ),
-                              ),
                             ),
-                          ),
-                          const SizedBox(height: 24),
+                            const SizedBox(height: 24),
 
-                          // Nama Apotek & Deskripsi
-                          Text(
-                            _namaApotek,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              fontSize: 23,
-                              fontWeight: FontWeight.w900,
-                              color: Colors.white,
-                              letterSpacing: 0.8,
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          Text(
-                            'Sistem Kasir Modern, Manajemen Stok & Layanan Pasien',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 12.5,
-                              color: Colors.white.withValues(alpha: 0.78),
-                              height: 1.4,
-                            ),
-                          ),
-                          const SizedBox(height: 28),
-
-                          // Box Timer Hitung Mundur 10 Detik
-                          Container(
-                            padding: const EdgeInsets.all(16),
-                            decoration: BoxDecoration(
-                              color: Colors.black.withValues(alpha: 0.28),
-                              borderRadius: BorderRadius.circular(18),
-                              border: Border.all(
-                                color: Colors.white.withValues(alpha: 0.14),
-                              ),
-                            ),
-                            child: Column(
-                              children: [
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        const Icon(
-                                          Icons.timer_outlined,
-                                          color: _sunsetCyan,
-                                          size: 18,
+                            // Logo Unik Apotek Medika (Huruf M + Palang Medis)
+                            ScaleTransition(
+                              scale: _scaleLogo,
+                              child: Column(
+                                children: [
+                                  Container(
+                                    width: 92,
+                                    height: 92,
+                                    decoration: BoxDecoration(
+                                      color: _mintSoft.withValues(alpha: 0.65),
+                                      borderRadius: BorderRadius.circular(24),
+                                      border: Border.all(
+                                        color: _tealAccent.withValues(
+                                          alpha: 0.35,
                                         ),
-                                        const SizedBox(width: 6),
-                                        Text(
-                                          'Membuka Aplikasi',
-                                          style: TextStyle(
-                                            color: Colors.white.withValues(
-                                              alpha: 0.85,
+                                        width: 1.2,
+                                      ),
+                                    ),
+                                    child: const Center(
+                                      child: _MedikaLogoMark(
+                                        size: 48,
+                                        primaryColor: _emeraldDark,
+                                        accentColor: _tealAccent,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 14),
+                                  Container(
+                                    width: 34,
+                                    height: 3,
+                                    decoration: BoxDecoration(
+                                      color: _tealAccent,
+                                      borderRadius: BorderRadius.circular(99),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: 20),
+
+                            // Nama Apotek & Deskripsi
+                            Text(
+                              _namaApotek,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                fontSize: 22,
+                                fontWeight: FontWeight.w800,
+                                color: _textPrimary,
+                                letterSpacing: 0.6,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            const Text(
+                              'Sistem Kasir, Manajemen Stok & Layanan Pasien',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                color: _textMuted,
+                                height: 1.4,
+                              ),
+                            ),
+                            const SizedBox(height: 26),
+
+                            // Box Progress & Timer
+                            Container(
+                              padding: const EdgeInsets.all(16),
+                              decoration: BoxDecoration(
+                                color: _bgLight,
+                                borderRadius: BorderRadius.circular(16),
+                                border: Border.all(color: _borderSoft),
+                              ),
+                              child: Column(
+                                children: [
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      const Row(
+                                        children: [
+                                          Icon(
+                                            Icons.schedule_rounded,
+                                            color: _tealAccent,
+                                            size: 17,
+                                          ),
+                                          SizedBox(width: 6),
+                                          Text(
+                                            'Menyiapkan Aplikasi',
+                                            style: TextStyle(
+                                              color: _textPrimary,
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.w600,
                                             ),
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        ],
+                                      ),
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 10,
+                                          vertical: 4,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: _mintSoft,
+                                          borderRadius: BorderRadius.circular(
+                                            10,
                                           ),
                                         ),
-                                      ],
-                                    ),
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 10,
-                                        vertical: 4,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        gradient: const LinearGradient(
-                                          colors: [_sunsetPink, _sunsetOrange],
-                                        ),
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
-                                      child: Text(
-                                        '$_sisaDetik detik',
-                                        style: const TextStyle(
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.w900,
-                                          fontSize: 12,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: 12),
-
-                                // Progress Bar Gradien Sunset
-                                ClipRRect(
-                                  borderRadius: BorderRadius.circular(10),
-                                  child: Stack(
-                                    children: [
-                                      Container(
-                                        height: 8,
-                                        width: double.infinity,
-                                        color: Colors.white.withValues(
-                                          alpha: 0.14,
-                                        ),
-                                      ),
-                                      FractionallySizedBox(
-                                        widthFactor: _progress,
-                                        child: Container(
-                                          height: 8,
-                                          decoration: const BoxDecoration(
-                                            gradient: LinearGradient(
-                                              colors: [
-                                                _sunsetCyan,
-                                                _sunsetPink,
-                                                _sunsetGold,
-                                              ],
-                                            ),
+                                        child: Text(
+                                          '$_sisaDetik detik',
+                                          style: const TextStyle(
+                                            color: _emeraldDark,
+                                            fontWeight: FontWeight.w700,
+                                            fontSize: 12,
                                           ),
                                         ),
                                       ),
                                     ],
                                   ),
-                                ),
-                                const SizedBox(height: 10),
+                                  const SizedBox(height: 12),
 
-                                // Pesan Status Dinamis
-                                AnimatedSwitcher(
-                                  duration: const Duration(milliseconds: 300),
-                                  child: Text(
-                                    _pesanStatusSaatIni,
-                                    key: ValueKey(_pesanStatusSaatIni),
-                                    textAlign: TextAlign.center,
-                                    style: const TextStyle(
-                                      color: _sunsetCyan,
-                                      fontSize: 11.5,
-                                      fontWeight: FontWeight.w600,
+                                  // Progress Bar Teal di atas track Mint
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.circular(99),
+                                    child: LinearProgressIndicator(
+                                      value: _progress,
+                                      minHeight: 7,
+                                      backgroundColor: _mintSoft,
+                                      valueColor:
+                                          const AlwaysStoppedAnimation<Color>(
+                                            _tealAccent,
+                                          ),
                                     ),
+                                  ),
+                                  const SizedBox(height: 10),
+
+                                  // Pesan Status Dinamis
+                                  AnimatedSwitcher(
+                                    duration: const Duration(milliseconds: 280),
+                                    child: Text(
+                                      _pesanStatusSaatIni,
+                                      key: ValueKey(_pesanStatusSaatIni),
+                                      textAlign: TextAlign.center,
+                                      style: const TextStyle(
+                                        color: _emeraldDark,
+                                        fontSize: 11.5,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: 18),
+
+                            // Baris Bawah: Versi & Tombol Masuk Sekarang
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                const Text(
+                                  'Versi 1.0.0',
+                                  style: TextStyle(
+                                    color: _textMuted,
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                                TextButton.icon(
+                                  style: TextButton.styleFrom(
+                                    foregroundColor: _emeraldDark,
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 10,
+                                      vertical: 6,
+                                    ),
+                                  ),
+                                  onPressed: _masukKeAplikasi,
+                                  icon: const Text(
+                                    'Masuk Sekarang',
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  label: const Icon(
+                                    Icons.arrow_forward_rounded,
+                                    size: 16,
                                   ),
                                 ),
                               ],
                             ),
-                          ),
-                          const SizedBox(height: 20),
-
-                          // Baris Bawah: Versi & Tombol Masuk Sekarang
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                'Versi 1.0.0',
-                                style: TextStyle(
-                                  color: Colors.white.withValues(alpha: 0.55),
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-                              TextButton.icon(
-                                style: TextButton.styleFrom(
-                                  foregroundColor: Colors.white,
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 10,
-                                    vertical: 4,
-                                  ),
-                                ),
-                                onPressed: _masukKeAplikasi,
-                                icon: const Text(
-                                  'Masuk Sekarang',
-                                  style: TextStyle(
-                                    fontSize: 11.5,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                                label: const Icon(
-                                  Icons.arrow_forward_rounded,
-                                  size: 15,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   ),
                 ),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
+  }
+}
+
+class _MedikaLogoMark extends StatelessWidget {
+  final double size;
+  final Color primaryColor;
+  final Color accentColor;
+
+  const _MedikaLogoMark({
+    required this.size,
+    required this.primaryColor,
+    required this.accentColor,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(
+      size: Size.square(size),
+      painter: _MedikaLogoPainter(
+        primaryColor: primaryColor,
+        accentColor: accentColor,
+      ),
+    );
+  }
+}
+
+class _MedikaLogoPainter extends CustomPainter {
+  final Color primaryColor;
+  final Color accentColor;
+
+  _MedikaLogoPainter({required this.primaryColor, required this.accentColor});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+
+    final mainPaint = Paint()
+      ..color = primaryColor
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = w * 0.115
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+
+    final mPath = Path()
+      ..moveTo(w * 0.15, h * 0.84)
+      ..lineTo(w * 0.15, h * 0.22)
+      ..lineTo(w * 0.50, h * 0.54)
+      ..lineTo(w * 0.85, h * 0.22)
+      ..lineTo(w * 0.85, h * 0.84);
+
+    canvas.drawPath(mPath, mainPaint);
+
+    final crossPaint = Paint()
+      ..color = accentColor
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = w * 0.085
+      ..strokeCap = StrokeCap.round;
+
+    final cx = w * 0.50;
+    final cy = h * 0.74;
+    final arm = w * 0.08;
+
+    canvas.drawLine(Offset(cx - arm, cy), Offset(cx + arm, cy), crossPaint);
+    canvas.drawLine(Offset(cx, cy - arm), Offset(cx, cy + arm), crossPaint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _MedikaLogoPainter oldDelegate) {
+    return oldDelegate.primaryColor != primaryColor ||
+        oldDelegate.accentColor != accentColor;
   }
 }

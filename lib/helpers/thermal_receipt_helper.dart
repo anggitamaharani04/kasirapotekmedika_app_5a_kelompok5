@@ -1,5 +1,5 @@
 // Helper: render foto obat (Base64/URL), struk thermal 58mm (32 karakter),
-// dan ekspor laporan CSV untuk Kasir Apotek
+// dan ekspor laporan file CSV untuk Kasir Apotek
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -11,6 +11,15 @@ import 'package:url_launcher/url_launcher.dart';
 import '../models/transaksi.dart';
 
 class ThermalReceiptHelper {
+  static const _bgLight = Color(0xFFF8FAFC);
+  static const _surfaceWhite = Color(0xFFFFFFFF);
+  static const _emeraldDark = Color(0xFF064E3B);
+  static const _tealAccent = Color(0xFF0D9488);
+  static const _mintSoft = Color(0xFFCCFBF1);
+  static const _borderSoft = Color(0xFFE2E8F0);
+  static const _textPrimary = Color(0xFF0F172A);
+  static const _textMuted = Color(0xFF64748B);
+
   static final NumberFormat _currency = NumberFormat.currency(
     locale: 'id_ID',
     symbol: 'Rp ',
@@ -27,12 +36,12 @@ class ThermalReceiptHelper {
     final fallbackBox = Container(
       height: height,
       width: width,
-      color: Colors.grey.shade200,
+      color: _bgLight,
       alignment: Alignment.center,
       child: const Icon(
         Icons.medication_outlined,
         size: 36,
-        color: Colors.grey,
+        color: _tealAccent,
       ),
     );
 
@@ -69,7 +78,7 @@ class ThermalReceiptHelper {
   }
 
   // ===== 2. IDENTITAS APOTEK DARI SHAREDPREFERENCES =====
-  static Future<Map<String, String>> loadProfilToko() async {
+  static Future loadProfilToko() async {
     final prefs = await SharedPreferences.getInstance();
     return {
       'nama_toko': prefs.getString('nama_toko') ?? 'Apotek Kelompok 5',
@@ -124,15 +133,16 @@ class ThermalReceiptHelper {
   static String generateThermalText58mm({
     required Transaksi transaksi,
     required List<DetailTransaksi> details,
-    required Map<String, String> profilToko,
+    required Map profilToko,
   }) {
     final sb = StringBuffer();
-    final namaToko = profilToko['nama_toko'] ?? 'Apotek';
-    final alamatToko = profilToko['alamat_toko'] ?? 'Banjarmasin';
-    final noWa = profilToko['no_wa'] ?? '';
-    final apoteker = profilToko['nama_apoteker'] ?? '';
-    final sipa = profilToko['no_sipa'] ?? '';
-    final footerStruk = profilToko['footer_struk'] ?? 'Terima kasih!';
+    final namaToko = (profilToko['nama_toko'] ?? 'Apotek').toString();
+    final alamatToko = (profilToko['alamat_toko'] ?? 'Banjarmasin').toString();
+    final noWa = (profilToko['no_wa'] ?? '').toString();
+    final apoteker = (profilToko['nama_apoteker'] ?? '').toString();
+    final sipa = (profilToko['no_sipa'] ?? '').toString();
+    final footerStruk = (profilToko['footer_struk'] ?? 'Terima kasih!')
+        .toString();
 
     String tglFormatted = transaksi.tanggalTransaksi;
     try {
@@ -218,21 +228,32 @@ class ThermalReceiptHelper {
       context: context,
       builder: (ctx) {
         return AlertDialog(
-          backgroundColor: const Color(0xFFF8FAFC),
+          backgroundColor: _surfaceWhite,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(20),
           ),
-          title: const Row(
+          title: Row(
             children: [
-              Icon(Icons.print_outlined, color: Color(0xFF0F766E)),
-              SizedBox(width: 8),
-              Expanded(
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: _mintSoft,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Icon(
+                  Icons.print_outlined,
+                  color: _emeraldDark,
+                  size: 20,
+                ),
+              ),
+              const SizedBox(width: 10),
+              const Expanded(
                 child: Text(
                   'Struk Thermal 58mm',
                   style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF0F766E),
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800,
+                    color: _textPrimary,
                   ),
                 ),
               ),
@@ -246,9 +267,9 @@ class ThermalReceiptHelper {
                   width: double.infinity,
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: Colors.grey.shade300),
+                    color: _bgLight,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: _borderSoft),
                   ),
                   child: SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
@@ -258,7 +279,7 @@ class ThermalReceiptHelper {
                         fontFamily: 'Courier',
                         fontSize: 11.5,
                         height: 1.35,
-                        color: Color(0xFF0F172A),
+                        color: _textPrimary,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -268,7 +289,7 @@ class ThermalReceiptHelper {
                 const Text(
                   'Format monospaced 32 kolom untuk printer thermal 58mm.',
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 11, color: Colors.grey),
+                  style: TextStyle(fontSize: 11, color: _textMuted),
                 ),
               ],
             ),
@@ -276,32 +297,36 @@ class ThermalReceiptHelper {
           actionsAlignment: MainAxisAlignment.spaceBetween,
           actions: [
             TextButton.icon(
-              icon: const Icon(Icons.copy, size: 16),
-              label: const Text('Salin', style: TextStyle(fontSize: 12)),
+              style: TextButton.styleFrom(foregroundColor: _emeraldDark),
+              icon: const Icon(Icons.copy_rounded, size: 16),
+              label: const Text(
+                'Salin',
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+              ),
               onPressed: () async {
                 await Clipboard.setData(ClipboardData(text: teksStruk));
                 if (!ctx.mounted) return;
                 ScaffoldMessenger.of(ctx).showSnackBar(
-                  const SnackBar(
-                    content: Text('Teks struk berhasil disalin!'),
-                    backgroundColor: Color(0xFF0F766E),
+                  SnackBar(
+                    content: const Text(
+                      'Teks struk berhasil disalin!',
+                      style: TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                    backgroundColor: _emeraldDark,
+                    behavior: SnackBarBehavior.floating,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                   ),
                 );
               },
             ),
             TextButton.icon(
-              icon: const Icon(
-                Icons.chat_outlined,
-                size: 16,
-                color: Colors.green,
-              ),
+              style: TextButton.styleFrom(foregroundColor: _tealAccent),
+              icon: const Icon(Icons.chat_outlined, size: 16),
               label: const Text(
                 'Kirim WA',
-                style: TextStyle(
-                  fontSize: 12,
-                  color: Colors.green,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
               ),
               onPressed: () async {
                 final encoded = Uri.encodeComponent('```\n$teksStruk\n```');
@@ -311,17 +336,20 @@ class ThermalReceiptHelper {
             ),
             ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF0F766E),
+                backgroundColor: _emeraldDark,
                 foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(11),
+                ),
                 padding: const EdgeInsets.symmetric(
                   horizontal: 12,
-                  vertical: 8,
+                  vertical: 9,
                 ),
               ),
-              icon: const Icon(Icons.bluetooth_connected, size: 16),
+              icon: const Icon(Icons.bluetooth_connected_rounded, size: 16),
               label: const Text(
                 'Cetak 58mm',
-                style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
               ),
               onPressed: () {
                 Navigator.pop(ctx);
@@ -329,9 +357,13 @@ class ThermalReceiptHelper {
                   SnackBar(
                     content: Text(
                       'Mengirim struk ${transaksi.nomorFaktur} ke printer thermal 58mm...',
+                      style: const TextStyle(fontWeight: FontWeight.w600),
                     ),
-                    backgroundColor: Colors.green.shade700,
+                    backgroundColor: _emeraldDark,
                     behavior: SnackBarBehavior.floating,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                   ),
                 );
               },
@@ -342,7 +374,17 @@ class ThermalReceiptHelper {
     );
   }
 
-  // ===== 6. DIALOG EKSPOR REKAP PENJUALAN CSV =====
+  // ===== 6. DOWNLOAD FILE .CSV & DIALOG EKSPOR REKAP PENJUALAN =====
+  static Future<void> _downloadCsvFile(String csvData) async {
+    final csvWithBom = '\uFEFF$csvData';
+    final uri = Uri.dataFromString(
+      csvWithBom,
+      mimeType: 'text/csv',
+      encoding: utf8,
+    );
+    await launchUrl(uri, mode: LaunchMode.platformDefault);
+  }
+
   static Future<void> showCsvExportDialog(
     BuildContext context, {
     required List<Transaksi> listTransaksi,
@@ -353,20 +395,32 @@ class ThermalReceiptHelper {
       context: context,
       builder: (ctx) {
         return AlertDialog(
+          backgroundColor: _surfaceWhite,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(20),
           ),
-          title: const Row(
+          title: Row(
             children: [
-              Icon(Icons.table_view, color: Color(0xFF0F766E)),
-              SizedBox(width: 8),
-              Expanded(
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: _mintSoft,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Icon(
+                  Icons.table_view_rounded,
+                  color: _emeraldDark,
+                  size: 20,
+                ),
+              ),
+              const SizedBox(width: 10),
+              const Expanded(
                 child: Text(
                   'Ekspor Rekap Penjualan (CSV)',
                   style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF0F766E),
+                    fontSize: 15.5,
+                    fontWeight: FontWeight.w800,
+                    color: _textPrimary,
                   ),
                 ),
               ),
@@ -378,23 +432,23 @@ class ThermalReceiptHelper {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Total ${listTransaksi.length} faktur siap diekspor ke Excel / Google Sheets:',
-                  style: const TextStyle(fontSize: 12, color: Colors.black87),
+                  'Total ${listTransaksi.length} faktur siap diunduh sebagai file .csv untuk Excel / Google Sheets:',
+                  style: const TextStyle(fontSize: 12, color: _textMuted),
                 ),
                 const SizedBox(height: 10),
                 Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.all(10),
+                  padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF0F172A),
-                    borderRadius: BorderRadius.circular(8),
+                    color: _emeraldDark,
+                    borderRadius: BorderRadius.circular(12),
                   ),
                   child: SelectableText(
                     csvData,
                     style: const TextStyle(
                       fontFamily: 'Courier',
                       fontSize: 10.5,
-                      color: Color(0xFF38BDF8),
+                      color: _mintSoft,
                     ),
                   ),
                 ),
@@ -404,16 +458,39 @@ class ThermalReceiptHelper {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Tutup'),
+              child: const Text('Tutup', style: TextStyle(color: _textMuted)),
             ),
             TextButton.icon(
-              icon: const Icon(Icons.share, size: 16, color: Colors.green),
+              style: TextButton.styleFrom(foregroundColor: _tealAccent),
+              icon: const Icon(Icons.copy_rounded, size: 16),
               label: const Text(
-                'Kirim WA Owner',
-                style: TextStyle(
-                  color: Colors.green,
-                  fontWeight: FontWeight.bold,
-                ),
+                'Salin Teks',
+                style: TextStyle(fontWeight: FontWeight.w700),
+              ),
+              onPressed: () async {
+                await Clipboard.setData(ClipboardData(text: csvData));
+                if (!ctx.mounted) return;
+                ScaffoldMessenger.of(ctx).showSnackBar(
+                  SnackBar(
+                    content: const Text(
+                      'Teks CSV disalin ke clipboard!',
+                      style: TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                    backgroundColor: _emeraldDark,
+                    behavior: SnackBarBehavior.floating,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                );
+              },
+            ),
+            TextButton.icon(
+              style: TextButton.styleFrom(foregroundColor: _tealAccent),
+              icon: const Icon(Icons.share_rounded, size: 16),
+              label: const Text(
+                'Kirim WA',
+                style: TextStyle(fontWeight: FontWeight.w700),
               ),
               onPressed: () async {
                 final encoded = Uri.encodeComponent(
@@ -425,21 +502,32 @@ class ThermalReceiptHelper {
             ),
             ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF0F766E),
+                backgroundColor: _emeraldDark,
                 foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(11),
+                ),
               ),
-              icon: const Icon(Icons.copy, size: 16),
-              label: const Text('Salin CSV'),
+              icon: const Icon(Icons.download_rounded, size: 17),
+              label: const Text(
+                'Download .CSV',
+                style: TextStyle(fontWeight: FontWeight.w700),
+              ),
               onPressed: () async {
-                await Clipboard.setData(ClipboardData(text: csvData));
+                await _downloadCsvFile(csvData);
                 if (!ctx.mounted) return;
                 Navigator.pop(ctx);
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text(
-                      'Data CSV disalin! Tempel langsung di Excel / Google Sheets.',
+                  SnackBar(
+                    content: const Text(
+                      'File laporan CSV berhasil diunduh!',
+                      style: TextStyle(fontWeight: FontWeight.w600),
                     ),
-                    backgroundColor: Color(0xFF0F766E),
+                    backgroundColor: _emeraldDark,
+                    behavior: SnackBarBehavior.floating,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                   ),
                 );
               },

@@ -14,10 +14,14 @@ class MainNavigationPage extends StatefulWidget {
 }
 
 class _MainNavigationPageState extends State<MainNavigationPage> {
-  static const _vicePink = Color(0xFFFF2A85);
-  static const _viceOrange = Color(0xFFFF7B54);
-  static const _vicePurple = Color(0xFF4C1D95);
-  static const _viceNight = Color(0xFF1E1B4B);
+  static const _bgLight = Color(0xFFF8FAFC);
+  static const _surfaceWhite = Color(0xFFFFFFFF);
+  static const _emeraldDark = Color(0xFF064E3B);
+  static const _tealAccent = Color(0xFF0D9488);
+  static const _mintSoft = Color(0xFFCCFBF1);
+  static const _borderSoft = Color(0xFFE2E8F0);
+  static const _textPrimary = Color(0xFF0F172A);
+  static const _textMuted = Color(0xFF64748B);
 
   int _currentIndex = 0;
 
@@ -50,9 +54,7 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
           margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
           padding: const EdgeInsets.symmetric(vertical: 8),
           decoration: BoxDecoration(
-            gradient: isSelected
-                ? const LinearGradient(colors: [_vicePink, _viceOrange])
-                : null,
+            color: isSelected ? _mintSoft : Colors.transparent,
             borderRadius: BorderRadius.circular(14),
           ),
           child: Column(
@@ -61,15 +63,15 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
               Icon(
                 isSelected ? iconFilled : iconOutlined,
                 size: 22,
-                color: isSelected ? Colors.white : const Color(0xFF7E699A),
+                color: isSelected ? _emeraldDark : _textMuted,
               ),
               const SizedBox(height: 3),
               Text(
                 label,
                 style: TextStyle(
                   fontSize: 11,
-                  fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
-                  color: isSelected ? Colors.white : const Color(0xFF7E699A),
+                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                  color: isSelected ? _emeraldDark : _textMuted,
                 ),
               ),
             ],
@@ -87,19 +89,19 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
     // Tampilan Laptop / Tablet / Desktop: Sidebar Samping + Layar Penuh
     if (isDesktop) {
       return Scaffold(
-        backgroundColor: const Color(0xFFFDF8FF),
+        backgroundColor: _bgLight,
         body: Row(
           children: [
             Container(
               width: lebarLayar >= 1100 ? 220 : 88,
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: _surfaceWhite,
                 border: const Border(
-                  right: BorderSide(color: Color(0xFFF3E8FF), width: 1.5),
+                  right: BorderSide(color: _borderSoft, width: 1.2),
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: _vicePurple.withValues(alpha: 0.06),
+                    color: _emeraldDark.withValues(alpha: 0.04),
                     blurRadius: 14,
                     offset: const Offset(2, 0),
                   ),
@@ -120,14 +122,15 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
                           Container(
                             padding: const EdgeInsets.all(10),
                             decoration: BoxDecoration(
-                              gradient: const LinearGradient(
-                                colors: [_vicePink, _viceOrange],
-                              ),
+                              color: _mintSoft,
                               borderRadius: BorderRadius.circular(14),
+                              border: Border.all(
+                                color: _tealAccent.withValues(alpha: 0.35),
+                              ),
                             ),
                             child: const Icon(
                               Icons.local_pharmacy_rounded,
-                              color: Colors.white,
+                              color: _emeraldDark,
                               size: 24,
                             ),
                           ),
@@ -140,16 +143,16 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
                                   Text(
                                     'Kasir Apotek',
                                     style: TextStyle(
-                                      fontWeight: FontWeight.w900,
+                                      fontWeight: FontWeight.w800,
                                       fontSize: 16,
-                                      color: _viceNight,
+                                      color: _textPrimary,
                                     ),
                                   ),
                                   Text(
                                     'POS & Inventori',
                                     style: TextStyle(
                                       fontSize: 11,
-                                      color: Color(0xFF8B5CF6),
+                                      color: _tealAccent,
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
@@ -168,23 +171,23 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
                         selectedIndex: _currentIndex,
                         onDestinationSelected: (idx) =>
                             setState(() => _currentIndex = idx),
-                        indicatorColor: _vicePink.withValues(alpha: 0.14),
+                        indicatorColor: _mintSoft,
                         selectedIconTheme: const IconThemeData(
-                          color: _vicePink,
+                          color: _emeraldDark,
                           size: 24,
                         ),
                         unselectedIconTheme: const IconThemeData(
-                          color: Color(0xFF7E699A),
+                          color: _textMuted,
                           size: 22,
                         ),
                         selectedLabelTextStyle: const TextStyle(
-                          color: _vicePink,
-                          fontWeight: FontWeight.w800,
+                          color: _emeraldDark,
+                          fontWeight: FontWeight.w700,
                           fontSize: 13,
                         ),
                         unselectedLabelTextStyle: const TextStyle(
-                          color: Color(0xFF5B4B75),
-                          fontWeight: FontWeight.w600,
+                          color: _textMuted,
+                          fontWeight: FontWeight.w500,
                           fontSize: 13,
                         ),
                         destinations: const [
@@ -223,15 +226,15 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
 
     // Tampilan HP / Layar Kecil: Bottom Navigation Bar
     return Scaffold(
-      backgroundColor: const Color(0xFFFDF8FF),
+      backgroundColor: _bgLight,
       body: _halaman(_currentIndex),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
-          border: const Border(top: BorderSide(color: Color(0xFFF3E8FF))),
+          color: _surfaceWhite,
+          border: const Border(top: BorderSide(color: _borderSoft)),
           boxShadow: [
             BoxShadow(
-              color: _vicePurple.withValues(alpha: 0.08),
+              color: _emeraldDark.withValues(alpha: 0.05),
               blurRadius: 16,
               offset: const Offset(0, -4),
             ),
